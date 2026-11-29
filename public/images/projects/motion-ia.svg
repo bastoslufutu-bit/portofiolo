@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#111114"/>
+      <stop offset="1" stop-color="#1c1c22"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.82" cy="0.12" r="0.7">
+      <stop offset="0" stop-color="#fb923c" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#fb923c" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="900" height="600" fill="url(#bg)"/>
+  <rect width="900" height="600" fill="url(#glow)"/>
+  <g transform="translate(660 190)"><circle r="58" fill="#fb923c"/><path d="M-16 -26 L34 0 L-16 26 Z" fill="#101014"/></g><circle cx="720" cy="420" r="90" fill="#fb923c" fill-opacity="0.12"/>
+  <g transform="translate(140 120)"><rect width="420" height="290" rx="16" fill="#101014"/><rect x="8" y="8" width="404" height="274" rx="11" fill="#17171c"/><rect x="8" y="8" width="404" height="30" rx="11" fill="#0d0d10"/><rect x="8" y="26" width="404" height="12" fill="#0d0d10"/><circle cx="24" cy="23" r="5" fill="#f87171"/><circle cx="40" cy="23" r="5" fill="#fbbf24"/><circle cx="56" cy="23" r="5" fill="#34d399"/><rect x="140" y="17" width="140" height="13" rx="6.5" fill="#ffffff" fill-opacity="0.14"/><rect x="18" y="52" width="150" height="90" rx="10" fill="#1e293b"/><path d="M85 84 L107 97 L85 110 Z" fill="#fb923c"/><rect x="18" y="156" width="150" height="8" rx="4" fill="#334155"/><rect x="18" y="156" width="92" height="8" rx="4" fill="#fb923c"/><circle cx="110" cy="160" r="7" fill="#ffffff"/><rect x="18" y="182" width="70" height="52" rx="8" fill="#f97316"/><rect x="94" y="182" width="70" height="52" rx="8" fill="#38bdf8"/><rect x="18" y="244" width="342" height="26" rx="8" fill="#1e293b"/><rect x="26" y="250" width="90" height="14" rx="7" fill="#f97316"/><rect x="124" y="250" width="70" height="14" rx="7" fill="#38bdf8"/><rect x="202" y="250" width="110" height="14" rx="7" fill="#a78bfa"/><rect x="320" y="250" width="32" height="14" rx="7" fill="#34d399"/></g>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <text x="64" y="104" font-size="16" letter-spacing="5" font-weight="700" fill="#fb923c">VL / MOTION</text>
+    <text x="60" y="505" font-size="58" letter-spacing="1" font-weight="800" fill="#ffffff">MOTION IA</text>
+    <text x="64" y="548" font-size="18" letter-spacing="2.5" font-weight="600" fill="#ffffff" fill-opacity="0.72">VIDEO &amp; STORYTELLING</text>
+  </g>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3730a3"/>
+      <stop offset="1" stop-color="#1e1b4b"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.82" cy="0.12" r="0.7">
+      <stop offset="0" stop-color="#a5b4fc" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#a5b4fc" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="900" height="600" fill="url(#bg)"/>
+  <rect width="900" height="600" fill="url(#glow)"/>
+  <circle cx="700" cy="470" r="120" fill="#ffffff" fill-opacity="0.06"/><circle cx="170" cy="120" r="70" fill="#ffffff" fill-opacity="0.05"/>
+  <g transform="translate(210 140)"><rect width="420" height="290" rx="16" fill="#101014"/><rect x="8" y="8" width="404" height="274" rx="11" fill="#f4f6fa"/><rect x="8" y="8" width="404" height="30" rx="11" fill="#1c2028"/><rect x="8" y="26" width="404" height="12" fill="#1c2028"/><circle cx="24" cy="23" r="5" fill="#f87171"/><circle cx="40" cy="23" r="5" fill="#fbbf24"/><circle cx="56" cy="23" r="5" fill="#34d399"/><rect x="140" y="17" width="140" height="13" rx="6.5" fill="#ffffff" fill-opacity="0.14"/><rect x="24" y="56" width="120" height="196" rx="10" fill="#312e81"/><rect x="38" y="76" width="84" height="10" rx="5" fill="#ffffff" fill-opacity="0.85"/><rect x="38" y="96" width="66" height="10" rx="5" fill="#ffffff" fill-opacity="0.4"/><rect x="38" y="116" width="74" height="10" rx="5" fill="#ffffff" fill-opacity="0.4"/><rect x="38" y="136" width="58" height="10" rx="5" fill="#ffffff" fill-opacity="0.4"/><rect x="162" y="56" width="194" height="70" rx="10" fill="#ffffff"/><rect x="178" y="82" width="20" height="30" rx="6" fill="#6366f1" fill-opacity="0.55"/><rect x="208" y="68" width="20" height="44" rx="6" fill="#6366f1" fill-opacity="0.70"/><rect x="238" y="74" width="20" height="38" rx="6" fill="#6366f1" fill-opacity="0.85"/><rect x="268" y="60" width="20" height="52" rx="6" fill="#6366f1" fill-opacity="1.00"/><rect x="162" y="140" width="194" height="112" rx="10" fill="#ffffff"/><circle cx="180" cy="162" r="7" fill="#c7d2fe"/><rect x="194" y="156" width="120" height="12" rx="6" fill="#c7d2fe"/><circle cx="180" cy="186" r="7" fill="#c7d2fe"/><rect x="194" y="180" width="96" height="12" rx="6" fill="#c7d2fe"/><circle cx="180" cy="210" r="7" fill="#c7d2fe"/><rect x="194" y="204" width="108" height="12" rx="6" fill="#c7d2fe"/><circle cx="180" cy="234" r="7" fill="#c7d2fe"/><rect x="194" y="228" width="84" height="12" rx="6" fill="#c7d2fe"/></g>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <text x="64" y="104" font-size="16" letter-spacing="5" font-weight="700" fill="#a5b4fc">VL / ERP</text>
+    <text x="60" y="505" font-size="58" letter-spacing="1" font-weight="800" fill="#ffffff">CHURCH ERP</text>
+    <text x="64" y="548" font-size="18" letter-spacing="2.5" font-weight="600" fill="#ffffff" fill-opacity="0.72">GESTION D'EGLISE</text>
+  </g>
+</svg>
