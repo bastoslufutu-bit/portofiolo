@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, useInView, AnimatePresence } from "framer-motion";
 import { showreel, type ShowreelVideo } from "@/lib/data";
 import { SparkIcon } from "@/components/icons";
@@ -16,32 +16,31 @@ function VideoCard({
   isInView: boolean;
   onOpen: () => void;
 }) {
+  const cardRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
+  const isCardInView = useInView(cardRef, { margin: "-40px", once: false });
 
-  const startPreview = () => {
+  // Autoplay silently in loop when in viewport (mobile & desktop)
+  useEffect(() => {
     const el = videoRef.current;
     if (!el) return;
-    el.currentTime = 0;
-    el.play().catch(() => {});
-  };
-  const stopPreview = () => {
-    const el = videoRef.current;
-    if (!el) return;
-    el.pause();
-    el.currentTime = 0;
-  };
+    if (isCardInView) {
+      el.play().catch(() => {});
+    } else {
+      el.pause();
+    }
+  }, [isCardInView]);
 
   return (
     <motion.div
+      ref={cardRef}
       initial={{ opacity: 0, y: 50 }}
       animate={isInView ? { opacity: 1, y: 0 } : {}}
       transition={{ delay: 0.1 + index * 0.15, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
     >
       <button
         onClick={onOpen}
-        onMouseEnter={startPreview}
-        onMouseLeave={stopPreview}
-        className="group block w-full text-left rounded-2xl bg-mist/60 p-2.5 shadow-[0_20px_50px_-30px_rgb(0_0_0/0.3)] transition-shadow hover:shadow-[0_30px_70px_-30px_rgb(0_0_0/0.45)] md:p-3"
+        className="group block w-full text-left rounded-2xl bg-mist/60 p-2.5 shadow-[0_20px_50px_-30px_rgb(0_0_0/0.3)] transition-all hover:scale-[1.01] hover:shadow-[0_30px_70px_-30px_rgb(0_0_0/0.45)] md:p-3"
         aria-label={`Lire la vidéo ${video.title}`}
       >
         <div data-cursor="Lire" className="relative aspect-video overflow-hidden rounded-xl bg-ink">
@@ -53,13 +52,13 @@ function VideoCard({
             muted
             loop
             playsInline
-            preload="metadata"
+            preload="auto"
           />
           <span className="absolute left-3 top-3 rounded-full bg-white px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-ink">
             {video.tag}
           </span>
-          <span className="pointer-events-none absolute inset-0 grid place-items-center opacity-100 transition-opacity duration-300 group-hover:opacity-0">
-            <span className="grid size-16 place-items-center rounded-full bg-white/90 text-ink shadow-xl backdrop-blur">
+          <span className="pointer-events-none absolute inset-0 grid place-items-center opacity-100 transition-opacity duration-300 group-hover:scale-105">
+            <span className="grid size-14 place-items-center rounded-full bg-white/90 text-ink shadow-xl backdrop-blur transition-transform group-hover:scale-110">
               <svg viewBox="0 0 24 24" fill="currentColor" className="size-6 translate-x-0.5">
                 <path d="M8 5.5v13l11-6.5-11-6.5Z" />
               </svg>
@@ -74,6 +73,52 @@ function VideoCard({
         </div>
       </button>
     </motion.div>
+  );
+}
+
+function ModalVideoPlayer({ video }: { video: ShowreelVideo }) {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [isMuted, setIsMuted] = useState(false);
+
+  useEffect(() => {
+    const el = videoRef.current;
+    if (!el) return;
+    el.muted = false;
+    el.play().catch(() => {
+      // Mobile browser policy fallback: play muted then offer unmute button
+      el.muted = true;
+      setIsMuted(true);
+      el.play().catch(() => {});
+    });
+  }, [video.src]);
+
+  return (
+    <div className="relative">
+      <video
+        ref={videoRef}
+        key={video.src}
+        className="w-full bg-black aspect-video object-contain"
+        src={video.src}
+        poster={video.poster}
+        controls
+        playsInline
+        preload="auto"
+        loop
+      />
+      {isMuted && (
+        <button
+          onClick={() => {
+            if (videoRef.current) {
+              videoRef.current.muted = false;
+              setIsMuted(false);
+            }
+          }}
+          className="absolute bottom-16 right-4 z-10 flex items-center gap-2 rounded-full bg-accent/90 px-4 py-2 text-sm font-semibold text-white shadow-lg backdrop-blur transition hover:bg-accent"
+        >
+          🔊 Activer le son
+        </button>
+      )}
+    </div>
   );
 }
 
@@ -97,8 +142,8 @@ export function Showreel() {
             /SHOWREEL
           </h2>
           <p className="relative mx-auto mt-5 max-w-2xl text-[17px] leading-relaxed text-ink/70">
-            Des créations animées et spots publicitaires percutants — survolez pour un aperçu,
-            cliquez pour regarder avec le son.
+            Des créations animées et spots publicitaires percutants — survolez ou touchez pour
+            lancer la vidéo avec le son.
           </p>
         </div>
 
@@ -149,16 +194,7 @@ export function Showreel() {
                   ✕
                 </button>
               </div>
-              <video
-                key={active.src}
-                className="w-full bg-black"
-                src={active.src}
-                poster={active.poster}
-                controls
-                autoPlay
-                loop
-                playsInline
-              />
+              <ModalVideoPlayer video={active} />
             </motion.div>
           </motion.div>
         )}
