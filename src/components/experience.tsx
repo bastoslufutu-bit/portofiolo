@@ -3,8 +3,10 @@
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
 import { experiences } from "@/lib/data";
+import { useLocale } from "@/i18n/locale-context";
 
 export function Experience() {
+  const { t, tr } = useLocale();
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
@@ -25,10 +27,10 @@ export function Experience() {
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
           >
-            /EXPERTISE
+            {t.expertise.title}
           </motion.h2>
           <p className="text-lg text-white/80 md:text-2xl">
-            10 domaines d&apos;intervention
+            {t.expertise.count}
           </p>
         </div>
 
@@ -42,11 +44,11 @@ export function Experience() {
             >
               <li className="group flex flex-col gap-2 border-b border-white/10 px-2 py-7 transition-colors duration-500 hover:bg-white/[0.03] md:flex-row md:items-center md:justify-between md:px-4 md:py-9">
                 <div className="transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-3">
-                  <p className="text-xl font-medium md:text-2xl">{exp.company}</p>
-                  <p className="mt-1.5 text-lg text-white/55 md:text-xl">{exp.role}</p>
+                  <p className="text-xl font-medium md:text-2xl">{tr(exp.title)}</p>
+                  <p className="mt-1.5 text-lg text-white/55 md:text-xl">{tr(exp.detail)}</p>
                 </div>
                 <p className="text-base text-white/55 transition-colors group-hover:text-white md:text-xl">
-                  {exp.period}
+                  {String(i + 1).padStart(2, "0")}
                 </p>
               </li>
             </motion.div>

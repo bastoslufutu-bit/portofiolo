@@ -3,7 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, useInView, AnimatePresence } from "framer-motion";
 import { showreel, type ShowreelVideo } from "@/lib/data";
-import { SparkIcon } from "@/components/icons";
+import { useLocale } from "@/i18n/locale-context";
+import { Avatar } from "@/components/avatar";
 
 function VideoCard({
   video,
@@ -16,6 +17,7 @@ function VideoCard({
   isInView: boolean;
   onOpen: () => void;
 }) {
+  const { t, tr } = useLocale();
   const cardRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const isCardInView = useInView(cardRef, { margin: "-40px", once: false });
@@ -41,9 +43,9 @@ function VideoCard({
       <button
         onClick={onOpen}
         className="group block w-full text-left rounded-2xl bg-mist/60 p-2.5 shadow-[0_20px_50px_-30px_rgb(0_0_0/0.3)] transition-all hover:scale-[1.01] hover:shadow-[0_30px_70px_-30px_rgb(0_0_0/0.45)] md:p-3"
-        aria-label={`Lire la vidéo ${video.title}`}
+        aria-label={`${t.showreel.playLabel} ${video.title}`}
       >
-        <div data-cursor="Lire" className="relative aspect-video overflow-hidden rounded-xl bg-ink">
+        <div data-cursor={t.cursor.play} className="relative aspect-video overflow-hidden rounded-xl bg-ink">
           <video
             ref={videoRef}
             className="h-full w-full object-cover"
@@ -55,7 +57,7 @@ function VideoCard({
             preload="auto"
           />
           <span className="absolute left-3 top-3 rounded-full bg-white px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-ink">
-            {video.tag}
+            {tr(video.tag)}
           </span>
           <span className="pointer-events-none absolute inset-0 grid place-items-center opacity-100 transition-opacity duration-300 group-hover:scale-105">
             <span className="grid size-14 place-items-center rounded-full bg-white/90 text-ink shadow-xl backdrop-blur transition-transform group-hover:scale-110">
@@ -69,7 +71,7 @@ function VideoCard({
           <h3 className="text-lg font-medium leading-snug tracking-tight md:text-xl">
             {video.title}
           </h3>
-          <p className="mt-1.5 line-clamp-2 text-sm text-muted">{video.description}</p>
+          <p className="mt-1.5 line-clamp-2 text-sm text-muted">{tr(video.description)}</p>
         </div>
       </button>
     </motion.div>
@@ -77,6 +79,7 @@ function VideoCard({
 }
 
 function ModalVideoPlayer({ video }: { video: ShowreelVideo }) {
+  const { t } = useLocale();
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isMuted, setIsMuted] = useState(false);
 
@@ -115,7 +118,7 @@ function ModalVideoPlayer({ video }: { video: ShowreelVideo }) {
           }}
           className="absolute bottom-16 right-4 z-10 flex items-center gap-2 rounded-full bg-accent/90 px-4 py-2 text-sm font-semibold text-white shadow-lg backdrop-blur transition hover:bg-accent"
         >
-          🔊 Activer le son
+          {t.showreel.unmute}
         </button>
       )}
     </div>
@@ -123,6 +126,7 @@ function ModalVideoPlayer({ video }: { video: ShowreelVideo }) {
 }
 
 export function Showreel() {
+  const { t } = useLocale();
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
   const [active, setActive] = useState<ShowreelVideo | null>(null);
@@ -139,11 +143,10 @@ export function Showreel() {
             Showreel
           </p>
           <h2 className="section-title relative text-[clamp(2.4rem,6.5vw,5rem)]">
-            /SHOWREEL
+            {t.showreel.title}
           </h2>
           <p className="relative mx-auto mt-5 max-w-2xl text-[17px] leading-relaxed text-ink/70">
-            Des créations animées et spots publicitaires percutants — survolez ou touchez pour
-            lancer la vidéo avec le son.
+            {t.showreel.intro}
           </p>
         </div>
 
@@ -181,15 +184,13 @@ export function Showreel() {
             >
               <div className="flex items-center justify-between border-b border-white/10 px-5 py-3.5">
                 <div className="flex items-center gap-3">
-                  <span className="grid size-8 place-items-center rounded-lg bg-accent text-white">
-                    <SparkIcon className="size-4" />
-                  </span>
+                  <Avatar className="size-8" ring />
                   <p className="font-display text-sm font-bold tracking-wide">{active.title}</p>
                 </div>
                 <button
                   onClick={() => setActive(null)}
                   className="grid size-8 place-items-center rounded-full bg-white/10 text-white/70 transition hover:bg-white/20 hover:text-white"
-                  aria-label="Fermer la vidéo"
+                  aria-label={t.showreel.close}
                 >
                   ✕
                 </button>

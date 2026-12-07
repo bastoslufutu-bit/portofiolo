@@ -1,36 +1,50 @@
+import type { L } from "@/i18n/config";
+
+/**
+ * Contenu du portfolio. Chaque texte visible existe en deux langues : { fr, en }.
+ * Les textes de l'interface (boutons, titres) sont dans src/i18n/ui.ts.
+ */
+
 export const profile = {
   firstName: "Vincent",
   lastName: "LUFUTU",
   fullName: "Vincent LUFUTU",
-  alias: "Ingénieur en Computer Engineering",
-  role: "Ingénieur & Entrepreneur Digital",
-  headline:
-    "Je transforme les idées en expériences digitales — du full-stack à l'IA créative, avec l'automatisation et les agents intelligents au cœur de mon travail.",
-  bio: "Entrepreneur digital, ingénieur en computer engineering et product builder passionné : je conçois des solutions innovantes qui combinent développement logiciel, intelligence artificielle, automatisation et design créatif.",
   isAvailable: true,
-  availabilityLabel: "Disponible pour de nouveaux projets",
   email: "vincentlufutu01@gmail.com",
-  location: "En remote · Projets internationaux",
   heroImage: "/images/vincent-hero.png",
   avatarImage: "/images/vincent-avatar.png",
-  contactTitle: "Une idée à construire ?",
-  contactText:
-    "Je suis ouvert aux collaborations, projets innovants et partenariats stratégiques dans l'écosystème de l'innovation digitale. Une idée qui vaut le coup ? Construisons-la ensemble.",
-  stack: [
-    "Next.js",
-    "React",
-    "TypeScript",
-    "Node.js",
-    "PostgreSQL",
-    "Python",
-    "Automatisation & Workflows",
-    "Agents Intelligents",
-    "Deep Learning",
-    "Computer Vision",
-    "SaaS & ERP",
-    "Motion Design",
-    "DNS & SMTP",
-  ],
+  stack: {
+    fr: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Node.js",
+      "PostgreSQL",
+      "Python",
+      "Automatisation & Workflows",
+      "Agents Intelligents",
+      "Deep Learning",
+      "Computer Vision",
+      "SaaS & ERP",
+      "Motion Design",
+      "DNS & SMTP",
+    ],
+    en: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Node.js",
+      "PostgreSQL",
+      "Python",
+      "Automation & Workflows",
+      "AI Agents",
+      "Deep Learning",
+      "Computer Vision",
+      "SaaS & ERP",
+      "Motion Design",
+      "DNS & SMTP",
+    ],
+  } satisfies L<string[]>,
 };
 
 export const socials = [
@@ -40,271 +54,486 @@ export const socials = [
 ];
 
 /**
- * Agenda de prise de rendez-vous (Cal.com).
- * 1. Créer un compte sur https://cal.com (gratuit) avec l'email contact.
- * 2. Créer un type d'événement (ex : "Intro call — 30 min").
- * 3. Remplacer calLink ci-dessous par "votre-nom-utilisateur/nom-evenement".
- * Les disponibilités, la durée, les confirmations email et les rappels
- * se gèrent ensuite directement dans le tableau de bord Cal.com.
+ * Prise de rendez-vous (Cal.com, embed officiel intégré dans la page).
+ * Chaque type de RDV correspond à un "Event Type" du tableau de bord Cal.com :
+ * son slug doit exister sur https://cal.com/<username>/<slug>.
+ * Durée, questions du formulaire, disponibilités, emails et rappels
+ * se règlent dans Cal.com, pas ici.
  */
+export type BookingType = {
+  id: string;
+  label: L;
+  audience: L;
+  duration: string;
+  description: L;
+  slug: string;
+};
+
 export const booking = {
-  provider: "cal.com",
-  calLink: "vincent-lufutu-sv1odp/30min",
-  durationLabel: "30 min",
-  platformLabel: "Google Meet",
+  username: "vincent-lufutu-sv1odp",
+  brandColor: "#d9653b",
   email: "vincentlufutu01@gmail.com",
+  types: [
+    {
+      id: "discovery",
+      label: { fr: "Découverte projet", en: "Project discovery" },
+      audience: { fr: "Clients", en: "Clients" },
+      duration: "30 min",
+      description: {
+        fr: "Parlons de ton projet : besoin, budget, délais et prochaines étapes.",
+        en: "Let's talk about your project: needs, budget, timeline and next steps.",
+      },
+      slug: "30min",
+    },
+    {
+      id: "recruiter",
+      label: { fr: "Échange recruteur", en: "Recruiter intro" },
+      audience: { fr: "Recruteurs", en: "Recruiters" },
+      duration: "20 min",
+      description: {
+        fr: "Présentation de mon parcours, de mes projets et du poste que tu proposes.",
+        en: "My background, my projects and the role you have in mind.",
+      },
+      // À créer dans Cal.com : Event Type avec le slug "recruiter-intro" (20 min)
+      slug: "recruiter-intro",
+    },
+    {
+      id: "quick",
+      label: { fr: "Échange rapide", en: "Quick chat" },
+      audience: { fr: "Partenaires & autres", en: "Partners & others" },
+      duration: "15 min",
+      description: {
+        fr: "Une question, une idée de partenariat ou un premier contact.",
+        en: "A question, a partnership idea or a first contact.",
+      },
+      slug: "15min",
+    },
+  ] satisfies BookingType[],
 };
 
 export type ShowreelVideo = {
   title: string;
-  description: string;
+  description: L;
   src: string;
   poster: string;
-  tag: string;
+  tag: L;
 };
 
 export const showreel: ShowreelVideo[] = [
   {
-    title: "NEXTOWNER — Pub marketplace",
-    description:
-      "Promotion de la marketplace NextOwner : produits, talents et services réunis au même endroit, à portée de clic.",
+    title: "NEXTOWNER — Marketplace",
+    description: {
+      fr: "Promotion de la marketplace NextOwner : produits, talents et services réunis au même endroit, à portée de clic.",
+      en: "Promo for the NextOwner marketplace: products, talent and services in one place, one click away.",
+    },
     src: "/videos/nextowner-promo.mp4",
     poster: "/videos/nextowner-promo-poster.jpg",
-    tag: "Promo produit",
+    tag: { fr: "Promo produit", en: "Product promo" },
   },
   {
     title: "F&W International DRC SARL",
-    description:
-      "Publicité animée pour une entreprise de portes en bois à Kinshasa : design, finition et motifs présentés en motion design.",
+    description: {
+      fr: "Publicité animée pour une entreprise de portes en bois à Kinshasa : design, finition et motifs présentés en motion design.",
+      en: "Animated commercial for a wooden door company in Kinshasa: design, finish and patterns brought to life in motion.",
+    },
     src: "/videos/fw-international.mp4",
     poster: "/videos/fw-international-poster.jpg",
-    tag: "Publicité marque",
+    tag: { fr: "Publicité marque", en: "Brand commercial" },
   },
   {
     title: "Cyprus For Christ",
-    description:
-      "Motion design spirituel réalisé pour présenter le site Cyprus For Christ, un monde en quête de lumière.",
+    description: {
+      fr: "Motion design spirituel réalisé pour présenter le site Cyprus For Christ, un monde en quête de lumière.",
+      en: "Spiritual motion piece introducing the Cyprus For Christ website, a world in search of light.",
+    },
     src: "/videos/cyprus-for-christ.mp4",
     poster: "/videos/cyprus-for-christ-poster.jpg",
-    tag: "Motion spirituel",
+    tag: { fr: "Motion spirituel", en: "Spiritual motion" },
   },
 ];
 
 export type Project = {
-  title: string;
-  description: string;
+  title: L;
+  description: L;
   image?: string;
-  tags: string[];
+  tags: L<string[]>;
   url: string;
   category: "real" | "exploration";
-  categoryLabel: string;
 };
 
 export const projects: Project[] = [
   {
-    title: "NEXTOWNER — Marketplace digitale",
-    description:
-      "Marketplace premium connectant acheteurs, vendeurs et prestataires de services — Côte d'Ivoire, RDC, Nigeria et Chypre du Nord : boutiques, abonnements, messagerie et notifications.",
+    title: { fr: "NEXTOWNER — Marketplace digitale", en: "NEXTOWNER — Digital marketplace" },
+    description: {
+      fr: "Marketplace premium connectant acheteurs, vendeurs et prestataires de services — Côte d'Ivoire, RDC, Nigeria et Chypre du Nord : boutiques, abonnements, messagerie et notifications.",
+      en: "Premium marketplace connecting buyers, sellers and service providers across Côte d'Ivoire, DRC, Nigeria and Northern Cyprus: storefronts, subscriptions, messaging and notifications.",
+    },
     image: "/images/projects/nextowner.svg",
-    tags: ["Marketplace", "SaaS", "Paiements", "Multilingue"],
+    tags: {
+      fr: ["Marketplace", "SaaS", "Paiements", "Multilingue"],
+      en: ["Marketplace", "SaaS", "Payments", "Multilingual"],
+    },
     url: "https://www.vlkmarket.com",
     category: "real",
-    categoryLabel: "Projet réel",
   },
   {
-    title: "CHURCH ERP — Système de gestion d'église",
-    description:
-      "Un système ERP orienté gestion pour moderniser l'administration et l'organisation des églises : information centralisée et workflows institutionnels structurés.",
+    title: { fr: "CHURCH ERP — Système de gestion d'église", en: "CHURCH ERP — Church management system" },
+    description: {
+      fr: "Un système ERP orienté gestion pour moderniser l'administration et l'organisation des églises : information centralisée et workflows institutionnels structurés.",
+      en: "A management-focused ERP that modernises church administration and organisation: centralised information and structured institutional workflows.",
+    },
     image: "/images/projects/church-erp.svg",
-    tags: ["ERP", "Gestion", "Institutions"],
+    tags: { fr: ["ERP", "Gestion", "Institutions"], en: ["ERP", "Management", "Institutions"] },
     url: "#work",
     category: "real",
-    categoryLabel: "Projet réel",
   },
   {
-    title: "Applications Web Full-Stack",
-    description:
-      "Une collection de projets web : conception, architecture et développement de produits digitaux — authentification, logique métier et tableaux de bord admin.",
+    title: { fr: "Applications Web Full-Stack", en: "Full-Stack Web Applications" },
+    description: {
+      fr: "Une collection de projets web : conception, architecture et développement de produits digitaux — authentification, logique métier et tableaux de bord admin.",
+      en: "A collection of web projects: design, architecture and development of digital products — authentication, business logic and admin dashboards.",
+    },
     image: "/images/projects/fullstack.svg",
-    tags: ["Frontend", "Backend", "Base de données", "Dashboards"],
+    tags: {
+      fr: ["Frontend", "Backend", "Base de données", "Dashboards"],
+      en: ["Frontend", "Backend", "Database", "Dashboards"],
+    },
     url: "#work",
     category: "real",
-    categoryLabel: "Projet réel",
   },
   {
-    title: "Plateformes de rencontre en ligne",
-    description:
-      "Conception d'expériences de dating interactives : profils, engagement utilisateur, support multilingue et interface moderne.",
+    title: { fr: "Plateformes de rencontre en ligne", en: "Online dating platforms" },
+    description: {
+      fr: "Conception d'expériences de dating interactives : profils, engagement utilisateur, support multilingue et interface moderne.",
+      en: "Designing interactive dating experiences: profiles, user engagement, multilingual support and a modern interface.",
+    },
     image: "/images/projects/dating.svg",
-    tags: ["Interactif", "UX", "Multilingue"],
+    tags: { fr: ["Interactif", "UX", "Multilingue"], en: ["Interactive", "UX", "Multilingual"] },
     url: "#work",
     category: "exploration",
-    categoryLabel: "Exploration",
   },
   {
-    title: "Motion Design & Vidéo IA",
-    description:
-      "À l'intersection de l'innovation, de l'animation et de la création : storytelling visuel percutant, vidéos promotionnelles et direction artistique soignée.",
+    title: { fr: "Motion Design & Vidéo IA", en: "Motion Design & AI Video" },
+    description: {
+      fr: "À l'intersection de l'innovation, de l'animation et de la création : storytelling visuel percutant, vidéos promotionnelles et direction artistique soignée.",
+      en: "Where innovation, animation and creativity meet: impactful visual storytelling, promotional videos and polished art direction.",
+    },
     image: "/images/projects/motion-ia.svg",
-    tags: ["IA générative", "Motion", "Storytelling"],
+    tags: {
+      fr: ["IA générative", "Motion", "Storytelling"],
+      en: ["Generative AI", "Motion", "Storytelling"],
+    },
     url: "#showreel",
     category: "exploration",
-    categoryLabel: "Exploration",
   },
   {
-    title: "Branding & Identité Visuelle",
-    description:
-      "Création d'identités visuelles et de supports de communication : logos, affiches publicitaires et visuels marketing digitaux.",
+    title: { fr: "Branding & Identité Visuelle", en: "Branding & Visual Identity" },
+    description: {
+      fr: "Création d'identités visuelles et de supports de communication : logos, affiches publicitaires et visuels marketing digitaux.",
+      en: "Visual identities and communication assets: logos, advertising posters and digital marketing visuals.",
+    },
     image: "/images/projects/branding.svg",
-    tags: ["Logo", "Identité", "Communication"],
+    tags: { fr: ["Logo", "Identité", "Communication"], en: ["Logo", "Identity", "Communication"] },
     url: "#work",
     category: "exploration",
-    categoryLabel: "Exploration",
   },
   {
-    title: "Infrastructure Web & Systèmes d'emails",
-    description:
-      "Configuration et gestion d'environnements digitaux professionnels : domaines, hébergement, DNS, SMTP et délivrabilité avec Brevo.",
+    title: { fr: "Infrastructure Web & Systèmes d'emails", en: "Web Infrastructure & Email Systems" },
+    description: {
+      fr: "Configuration et gestion d'environnements digitaux professionnels : domaines, hébergement, DNS, SMTP et délivrabilité avec Brevo.",
+      en: "Setting up and running professional digital environments: domains, hosting, DNS, SMTP and deliverability with Brevo.",
+    },
     image: "/images/projects/infra.svg",
-    tags: ["DNS", "SMTP", "Brevo", "Hébergement"],
+    tags: {
+      fr: ["DNS", "SMTP", "Brevo", "Hébergement"],
+      en: ["DNS", "SMTP", "Brevo", "Hosting"],
+    },
     url: "#work",
     category: "exploration",
-    categoryLabel: "Exploration",
   },
   {
-    title: "Fintech & Paiements Digitaux",
-    description:
-      "Recherche et conception autour des services financiers digitaux internationaux : passerelles de paiement, Mobile Money et solutions bancaires digitales.",
+    title: { fr: "Fintech & Paiements Digitaux", en: "Fintech & Digital Payments" },
+    description: {
+      fr: "Recherche et conception autour des services financiers digitaux internationaux : passerelles de paiement, Mobile Money et solutions bancaires digitales.",
+      en: "Research and design around international digital financial services: payment gateways, Mobile Money and digital banking solutions.",
+    },
     image: "/images/projects/fintech.svg",
-    tags: ["Paiements", "Mobile Money", "Fintech"],
+    tags: {
+      fr: ["Paiements", "Mobile Money", "Fintech"],
+      en: ["Payments", "Mobile Money", "Fintech"],
+    },
     url: "#work",
     category: "exploration",
-    categoryLabel: "Exploration",
   },
 ];
 
 export type Service = {
-  title: string;
-  description: string;
-  image?: string;
+  title: L;
+  description: L;
 };
 
 export const services: Service[] = [
   {
-    title: "Développement Full-Stack",
-    description:
-      "Conception et construction de plateformes digitales, d'applications web et de systèmes interactifs — en pensant l'expérience frontend autant que la fonctionnalité backend.",
+    title: { fr: "Développement Full-Stack", en: "Full-Stack Development" },
+    description: {
+      fr: "Conception et construction de plateformes digitales, d'applications web et de systèmes interactifs — en pensant l'expérience frontend autant que la fonctionnalité backend.",
+      en: "Designing and building digital platforms, web applications and interactive systems — with as much care for the frontend experience as for backend functionality.",
+    },
   },
   {
-    title: "Direction Artistique & Motion Design",
-    description:
-      "Motion design immersif, visuels animés, vidéos promotionnelles et expériences de storytelling digital de pointe pour valoriser marques et produits.",
+    title: { fr: "Direction Artistique & Motion Design", en: "Art Direction & Motion Design" },
+    description: {
+      fr: "Motion design immersif, visuels animés, vidéos promotionnelles et expériences de storytelling digital de pointe pour valoriser marques et produits.",
+      en: "Immersive motion design, animated visuals, promotional videos and cutting-edge digital storytelling that make brands and products shine.",
+    },
   },
   {
-    title: "SaaS & Solutions ERP",
-    description:
-      "Conception et développement de systèmes de gestion, plateformes organisationnelles et outils digitaux qui simplifient les opérations des entreprises et institutions.",
+    title: { fr: "SaaS & Solutions ERP", en: "SaaS & ERP Solutions" },
+    description: {
+      fr: "Conception et développement de systèmes de gestion, plateformes organisationnelles et outils digitaux qui simplifient les opérations des entreprises et institutions.",
+      en: "Designing and developing management systems, organisational platforms and digital tools that simplify operations for businesses and institutions.",
+    },
   },
   {
-    title: "Marketplaces & E-commerce",
-    description:
-      "Construction d'expériences commerciales digitales qui connectent vendeurs, clients et prestataires de services sur des plateformes structurées.",
+    title: { fr: "Marketplaces & E-commerce", en: "Marketplaces & E-commerce" },
+    description: {
+      fr: "Construction d'expériences commerciales digitales qui connectent vendeurs, clients et prestataires de services sur des plateformes structurées.",
+      en: "Building digital commerce experiences that connect sellers, customers and service providers on structured platforms.",
+    },
   },
   {
-    title: "Applications Web Interactives",
-    description:
-      "Design de plateformes interactives, d'expériences de rencontre, de communautés en ligne et de produits digitaux centrés utilisateur.",
+    title: { fr: "Applications Web Interactives", en: "Interactive Web Applications" },
+    description: {
+      fr: "Design de plateformes interactives, d'expériences de rencontre, de communautés en ligne et de produits digitaux centrés utilisateur.",
+      en: "Designing interactive platforms, dating experiences, online communities and user-centred digital products.",
+    },
   },
   {
-    title: "IA & Automatisation",
-    description:
-      "Exploration des systèmes intelligents : agents IA, vision par ordinateur, deep learning, expériences multilingues et workflows automatisés — en Python comme en TypeScript.",
+    title: { fr: "IA & Automatisation", en: "AI & Automation" },
+    description: {
+      fr: "Exploration des systèmes intelligents : agents IA, vision par ordinateur, deep learning, expériences multilingues et workflows automatisés — en Python comme en TypeScript.",
+      en: "Exploring intelligent systems: AI agents, computer vision, deep learning, multilingual experiences and automated workflows — in Python and TypeScript.",
+    },
   },
   {
-    title: "Branding Digital & Design",
-    description:
-      "Création d'identités de marque, de logos, de visuels marketing, d'affiches publicitaires et de supports de communication digitale.",
+    title: { fr: "Branding Digital & Design", en: "Digital Branding & Design" },
+    description: {
+      fr: "Création d'identités de marque, de logos, de visuels marketing, d'affiches publicitaires et de supports de communication digitale.",
+      en: "Creating brand identities, logos, marketing visuals, advertising posters and digital communication assets.",
+    },
   },
   {
-    title: "Infrastructure Web & Systèmes Digitaux",
-    description:
-      "Domaines, hébergement, emails professionnels, configuration DNS, SMTP, délivrabilité des emails et infrastructure digitale fiable.",
+    title: { fr: "Infrastructure Web & Systèmes Digitaux", en: "Web Infrastructure & Digital Systems" },
+    description: {
+      fr: "Domaines, hébergement, emails professionnels, configuration DNS, SMTP, délivrabilité des emails et infrastructure digitale fiable.",
+      en: "Domains, hosting, professional email, DNS configuration, SMTP, email deliverability and reliable digital infrastructure.",
+    },
   },
 ];
 
 export type Experience = {
-  company: string;
-  role: string;
-  period: string;
+  title: L;
+  detail: L;
 };
 
 export const experiences: Experience[] = [
   {
-    company: "Développement Web Full-Stack",
-    role: "Applications web et plateformes interactives de bout en bout",
-    period: "01",
+    title: { fr: "Développement Web Full-Stack", en: "Full-Stack Web Development" },
+    detail: {
+      fr: "Applications web et plateformes interactives de bout en bout",
+      en: "End-to-end web applications and interactive platforms",
+    },
   },
   {
-    company: "Intelligence Artificielle & Automatisation",
-    role: "Agents IA, vision par ordinateur, deep learning et workflows automatisés",
-    period: "02",
+    title: { fr: "Intelligence Artificielle & Automatisation", en: "Artificial Intelligence & Automation" },
+    detail: {
+      fr: "Agents IA, vision par ordinateur, deep learning et workflows automatisés",
+      en: "AI agents, computer vision, deep learning and automated workflows",
+    },
   },
   {
-    company: "Design de Produits Digitaux",
-    role: "Du concept à l'interface : des produits structurés, fonctionnels et engageants",
-    period: "03",
+    title: { fr: "Design de Produits Digitaux", en: "Digital Product Design" },
+    detail: {
+      fr: "Du concept à l'interface : des produits structurés, fonctionnels et engageants",
+      en: "From concept to interface: structured, functional and engaging products",
+    },
   },
   {
-    company: "Motion Design Assisté par IA",
-    role: "Visuels animés et storytelling vidéo avec des outils d'IA générative",
-    period: "04",
+    title: { fr: "Motion Design Assisté par IA", en: "AI-Assisted Motion Design" },
+    detail: {
+      fr: "Visuels animés et storytelling vidéo avec des outils d'IA générative",
+      en: "Animated visuals and video storytelling with generative AI tools",
+    },
   },
   {
-    company: "SaaS & Systèmes de Gestion (ERP)",
-    role: "Plateformes qui simplifient les opérations des entreprises et institutions",
-    period: "05",
+    title: { fr: "SaaS & Systèmes de Gestion (ERP)", en: "SaaS & Management Systems (ERP)" },
+    detail: {
+      fr: "Plateformes qui simplifient les opérations des entreprises et institutions",
+      en: "Platforms that simplify operations for businesses and institutions",
+    },
   },
   {
-    company: "E-commerce & Marketplaces",
-    role: "Places de marché structurées connectant vendeurs, clients et services",
-    period: "06",
+    title: { fr: "E-commerce & Marketplaces", en: "E-commerce & Marketplaces" },
+    detail: {
+      fr: "Places de marché structurées connectant vendeurs, clients et services",
+      en: "Structured marketplaces connecting sellers, customers and services",
+    },
   },
   {
-    company: "Plateformes Interactives & Dating",
-    role: "Communautés en ligne et expériences de rencontre modernes",
-    period: "07",
+    title: { fr: "Plateformes Interactives & Dating", en: "Interactive Platforms & Dating" },
+    detail: {
+      fr: "Communautés en ligne et expériences de rencontre modernes",
+      en: "Online communities and modern dating experiences",
+    },
   },
   {
-    company: "Fintech & Paiements Digitaux",
-    role: "Passerelles de paiement, Mobile Money et solutions bancaires digitales",
-    period: "08",
+    title: { fr: "Fintech & Paiements Digitaux", en: "Fintech & Digital Payments" },
+    detail: {
+      fr: "Passerelles de paiement, Mobile Money et solutions bancaires digitales",
+      en: "Payment gateways, Mobile Money and digital banking solutions",
+    },
   },
   {
-    company: "Infrastructure Web & Hébergement",
-    role: "Domaines, hébergement, DNS, emails professionnels et délivrabilité",
-    period: "09",
+    title: { fr: "Infrastructure Web & Hébergement", en: "Web Infrastructure & Hosting" },
+    detail: {
+      fr: "Domaines, hébergement, DNS, emails professionnels et délivrabilité",
+      en: "Domains, hosting, DNS, professional email and deliverability",
+    },
   },
   {
-    company: "Branding & Communication Visuelle",
-    role: "Identités de marque, logos, affiches et supports de communication",
-    period: "10",
+    title: { fr: "Branding & Communication Visuelle", en: "Branding & Visual Communication" },
+    detail: {
+      fr: "Identités de marque, logos, affiches et supports de communication",
+      en: "Brand identities, logos, posters and communication assets",
+    },
   },
 ];
 
-export const challenges = [
-  { id: 1, title: "Le menu cassé", difficulty: "Facile" },
-  { id: 2, title: "Le bouton invisible", difficulty: "Facile" },
-  { id: 3, title: "Le texte corrompu", difficulty: "Moyen" },
-  { id: 4, title: "La console en feu", difficulty: "Moyen" },
-  { id: 5, title: "Le planning en conflit", difficulty: "Difficile" },
-  { id: 6, title: "La file d'attente", difficulty: "Expert" },
+export type Difficulty = "easy" | "medium" | "hard" | "expert";
+
+export type ChallengeStep = {
+  id: number;
+  title: L;
+  difficulty: Difficulty;
+  instruction: L;
+  initialCode: L;
+  hint: L;
+};
+
+export const challengeSteps: ChallengeStep[] = [
+  {
+    id: 1,
+    title: { fr: "Le menu cassé", en: "The broken menu" },
+    difficulty: "easy",
+    instruction: {
+      fr: "Le menu ne s'ouvre pas lorsqu'on clique sur le bouton. Corrige la fonction toggle pour inverser la valeur de isOpen.",
+      en: "The menu doesn't open when the button is clicked. Fix the toggle function so it flips the value of isOpen.",
+    },
+    initialCode: {
+      fr: `function toggleMenu(isOpen) {\n  // Le menu reste toujours fermé !\n  return false;\n}`,
+      en: `function toggleMenu(isOpen) {\n  // The menu always stays closed!\n  return false;\n}`,
+    },
+    hint: {
+      fr: "Pense à l'opérateur d'inversion logique !",
+      en: "Think about the logical NOT operator!",
+    },
+  },
+  {
+    id: 2,
+    title: { fr: "Le bouton invisible", en: "The invisible button" },
+    difficulty: "easy",
+    instruction: {
+      fr: "Le bouton d'action principal a une opacité presque nulle et est introuvable. Rétablis son style pour qu'il soit pleinement visible.",
+      en: "The main call-to-action button is almost fully transparent and impossible to find. Restore its style so it's fully visible.",
+    },
+    initialCode: {
+      fr: `const buttonStyle = {\n  display: "flex",\n  opacity: 0.04,\n  pointerEvents: "none"\n};`,
+      en: `const buttonStyle = {\n  display: "flex",\n  opacity: 0.04,\n  pointerEvents: "none"\n};`,
+    },
+    hint: {
+      fr: "Passe l'opacité à 1 et active les pointerEvents.",
+      en: "Set opacity to 1 and enable pointerEvents.",
+    },
+  },
+  {
+    id: 3,
+    title: { fr: "Le texte corrompu", en: "The corrupted text" },
+    difficulty: "medium",
+    instruction: {
+      fr: "L'encodage du nom a sauté : 'Vincent LÃFUTU'. Répare la chaîne.",
+      en: "The name's encoding broke: 'Vincent LÃFUTU'. Fix the string.",
+    },
+    initialCode: { fr: `const name = "Vincent LÃFUTU";`, en: `const name = "Vincent LÃFUTU";` },
+    hint: {
+      fr: "Remplace les caractères mal encodés par 'Vincent Lufutu'.",
+      en: "Replace the broken characters with 'Vincent Lufutu'.",
+    },
+  },
+  {
+    id: 4,
+    title: { fr: "La console en feu", en: "The console on fire" },
+    difficulty: "medium",
+    instruction: {
+      fr: "Uncaught TypeError: Cannot read properties of undefined (reading 'map'). Protège l'appel de map contre les tableaux non définis.",
+      en: "Uncaught TypeError: Cannot read properties of undefined (reading 'map'). Guard the map call against undefined arrays.",
+    },
+    initialCode: {
+      fr: `function renderItems(items) {\n  return items.map(item => item.name);\n}`,
+      en: `function renderItems(items) {\n  return items.map(item => item.name);\n}`,
+    },
+    hint: {
+      fr: "Utilise le chaînage optionnel items?.map ou une valeur par défaut (items || []).",
+      en: "Use optional chaining items?.map or a default value (items || []).",
+    },
+  },
+  {
+    id: 5,
+    title: { fr: "Le planning en conflit", en: "The scheduling conflict" },
+    difficulty: "hard",
+    instruction: {
+      fr: "Deux rendez-vous se chevauchent si startA < endB et startB < endA. Complète la détection de conflit.",
+      en: "Two meetings overlap if startA < endB and startB < endA. Complete the conflict detection.",
+    },
+    initialCode: {
+      fr: `function hasConflict(slotA, slotB) {\n  return false; // Détecte le conflit\n}`,
+      en: `function hasConflict(slotA, slotB) {\n  return false; // Detect the conflict\n}`,
+    },
+    hint: {
+      fr: "Vérifie si slotA.start < slotB.end && slotB.start < slotA.end",
+      en: "Check whether slotA.start < slotB.end && slotB.start < slotA.end",
+    },
+  },
+  {
+    id: 6,
+    title: { fr: "La file d'attente", en: "The queue" },
+    difficulty: "expert",
+    instruction: {
+      fr: "Les requêtes asynchrones doivent être traitées séquentiellement, mais elles s'exécutent en désordre. Utilise async/await.",
+      en: "Async requests must be processed one after another, but they run out of order. Use async/await.",
+    },
+    initialCode: {
+      fr: `function processQueue(tasks) {\n  tasks.forEach(task => task());\n}`,
+      en: `function processQueue(tasks) {\n  tasks.forEach(task => task());\n}`,
+    },
+    hint: {
+      fr: "Remplace forEach par une boucle for...of avec await !",
+      en: "Replace forEach with a for...of loop using await!",
+    },
+  },
 ];
 
-export const navItems = [
-  { href: "#work", label: "Projets", count: "8" },
-  { href: "#showreel", label: "Showreel" },
-  { href: "#services", label: "Services", count: "8" },
-  { href: "#experience", label: "Expertise", count: "10" },
-  { href: "#challenge", label: "Le défi", highlight: true },
-  { href: "#contact", label: "Contact" },
+export type NavItem = {
+  href: string;
+  key: "work" | "showreel" | "services" | "expertise" | "challenge" | "contact";
+  count?: string;
+  highlight?: boolean;
+};
+
+export const navItems: NavItem[] = [
+  { href: "#work", key: "work", count: "8" },
+  { href: "#showreel", key: "showreel" },
+  { href: "#services", key: "services", count: "8" },
+  { href: "#experience", key: "expertise", count: "10" },
+  { href: "#challenge", key: "challenge", highlight: true },
+  { href: "#contact", key: "contact" },
 ];

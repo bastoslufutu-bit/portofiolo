@@ -11,9 +11,16 @@ import { Challenge } from "@/components/challenge";
 import { Booking } from "@/components/booking";
 import { Contact } from "@/components/contact";
 import { Footer } from "@/components/footer";
+import { LocaleProvider } from "@/i18n/locale-context";
+import { isLocale } from "@/i18n/config";
+import { notFound } from "next/navigation";
 
-export default function Home() {
+export default async function Home({ params }: PageProps<"/[lang]">) {
+  const { lang } = await params;
+  if (!isLocale(lang)) notFound();
+
   return (
+    <LocaleProvider locale={lang}>
     <div className="grain relative isolate min-h-screen overflow-x-clip bg-[#b9b9b9]">
       {/* Background gradient */}
       <div
@@ -64,5 +71,6 @@ export default function Home() {
         <Footer />
       </main>
     </div>
+    </LocaleProvider>
   );
 }

@@ -2,10 +2,58 @@
 
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { useRouter } from "next/navigation";
 import { navItems } from "@/lib/data";
-import { ArrowUpRightIcon, SparkIcon } from "@/components/icons";
+import { ArrowUpRightIcon } from "@/components/icons";
+import { useLocale } from "@/i18n/locale-context";
+import { locales } from "@/i18n/config";
+import { Avatar } from "@/components/avatar";
+
+/** Bascule FR / EN en gardant la section courante (#ancre). */
+function LanguageSwitch({ dark = false }: { dark?: boolean }) {
+  const { locale, t } = useLocale();
+  const router = useRouter();
+  return (
+    <div
+      role="group"
+      aria-label={t.nav.switchLanguage}
+      className={`flex shrink-0 items-center rounded-full p-0.5 font-mono text-xs font-bold ${
+        dark ? "bg-white/10" : "border border-ink/15 bg-white/70"
+      }`}
+    >
+      {locales.map((l) => {
+        const active = l === locale;
+        return (
+          <a
+            key={l}
+            href={`/${l}`}
+            hrefLang={l}
+            lang={l}
+            aria-current={active ? "true" : undefined}
+            onClick={(e) => {
+              e.preventDefault();
+              if (!active) router.push(`/${l}${window.location.hash}`);
+            }}
+            className={`rounded-full px-2.5 py-1.5 uppercase transition-colors ${
+              active
+                ? dark
+                  ? "bg-white text-ink"
+                  : "bg-ink text-white"
+                : dark
+                  ? "text-white/60 hover:text-white"
+                  : "text-ink/60 hover:text-ink"
+            }`}
+          >
+            {l}
+          </a>
+        );
+      })}
+    </div>
+  );
+}
 
 export function Navbar() {
+  const { t } = useLocale();
   const [menuOpen, setMenuOpen] = useState(false);
   const [showFloating, setShowFloating] = useState(false);
 
@@ -23,8 +71,8 @@ export function Navbar() {
         {/* Availability pill */}
         <span className="pill whitespace-nowrap px-3.5 py-2 text-[13px] font-medium md:text-sm">
           <span className="size-2.5 rounded-full animate-pulse-dot bg-ok" />
-          <span className="max-sm:hidden">Disponible pour de nouveaux projets</span>
-          <span className="sm:hidden">Disponible</span>
+          <span className="max-sm:hidden">{t.availability.long}</span>
+          <span className="sm:hidden">{t.availability.short}</span>
         </span>
 
         {/* Desktop nav */}
@@ -32,7 +80,7 @@ export function Navbar() {
           {navItems.map((item) => (
             <li key={item.href}>
               <a href={item.href} className="group relative whitespace-nowrap text-[15px] font-medium text-ink">
-                <span className={item.highlight ? "text-accent" : ""}>{item.label}</span>
+                <span className={item.highlight ? "text-accent" : ""}>{t.nav[item.key]}</span>
                 {item.count && (
                   <span className="ml-1.5 text-xs text-muted/70">[{item.count}]</span>
                 )}
@@ -42,18 +90,20 @@ export function Navbar() {
           ))}
         </ul>
 
-        {/* CTA */}
-        <a
-          href="#booking"
-          className="btn-dark hidden shrink-0 whitespace-nowrap px-5 py-3 text-[15px] font-medium transition-transform hover:-translate-y-0.5 lg:inline-flex"
-        >
-          Parlons-en <ArrowUpRightIcon />
-        </a>
+        {/* Langue + CTA */}
+        <div className="flex items-center gap-3">
+          <LanguageSwitch />
+          <a
+            href="#booking"
+            className="btn-dark hidden shrink-0 whitespace-nowrap px-5 py-3 text-[15px] font-medium transition-transform hover:-translate-y-0.5 lg:inline-flex"
+          >
+            {t.nav.cta} <ArrowUpRightIcon />
+          </a>
 
         {/* Hamburger */}
         <button
           className="btn-dark size-11 justify-center lg:hidden"
-          aria-label="Ouvrir le menu"
+          aria-label={t.nav.openMenu}
           aria-expanded={menuOpen}
           onClick={() => setMenuOpen(!menuOpen)}
         >
@@ -70,6 +120,7 @@ export function Navbar() {
             />
           </span>
         </button>
+        </div>
       </nav>
 
       {/* Mobile menu */}
@@ -88,7 +139,7 @@ export function Navbar() {
                 className="text-3xl font-bold text-ink"
                 onClick={() => setMenuOpen(false)}
               >
-                {item.label}
+                {t.nav[item.key]}
               </a>
             ))}
             <a
@@ -96,7 +147,7 @@ export function Navbar() {
               className="btn-dark mt-4 px-8 py-4 text-lg font-medium"
               onClick={() => setMenuOpen(false)}
             >
-              Parlons-en <ArrowUpRightIcon />
+              {t.nav.cta} <ArrowUpRightIcon />
             </a>
           </motion.div>
         )}
@@ -114,10 +165,10 @@ export function Navbar() {
           >
             <a
               href="#top"
-              aria-label="Retour en haut"
-              className="grid size-9 place-items-center rounded-full bg-accent text-white transition-transform hover:scale-105"
+              aria-label={t.nav.backToTop}
+              className="grid place-items-center rounded-full transition-transform hover:scale-105"
             >
-              <SparkIcon className="size-4" />
+              <Avatar className="size-9" ring />
             </a>
             <ul className="flex items-center gap-1 px-1">
               {navItems.map((item) => (
@@ -126,7 +177,7 @@ export function Navbar() {
                     href={item.href}
                     className="group relative block whitespace-nowrap rounded-full px-3.5 py-2 text-sm font-medium text-white/85 transition-colors hover:bg-white/10 hover:text-white"
                   >
-                    <span className={item.highlight ? "text-accent" : ""}>{item.label}</span>
+                    <span className={item.highlight ? "text-accent" : ""}>{t.nav[item.key]}</span>
                     {item.count && (
                       <span className="ml-1 text-xs text-white/40">[{item.count}]</span>
                     )}
@@ -138,8 +189,11 @@ export function Navbar() {
               href="#booking"
               className="ml-1 inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-sm font-semibold text-ink transition-transform hover:-translate-y-0.5"
             >
-              RDV <ArrowUpRightIcon className="size-3.5" />
+              {t.nav.ctaShort} <ArrowUpRightIcon className="size-3.5" />
             </a>
+            <div className="ml-1.5">
+              <LanguageSwitch dark />
+            </div>
           </motion.nav>
         )}
       </AnimatePresence>

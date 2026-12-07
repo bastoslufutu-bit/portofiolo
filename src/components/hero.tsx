@@ -1,10 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { motion, useInView, useMotionValue, useSpring, type Variants } from "framer-motion";
+import { motion, useMotionValue, useSpring, type Variants } from "framer-motion";
 import Image from "next/image";
 import { profile, socials } from "@/lib/data";
-import { ArrowUpRightIcon, SparkIcon, socialIcons } from "@/components/icons";
+import { ArrowUpRightIcon, socialIcons } from "@/components/icons";
+import { useLocale } from "@/i18n/locale-context";
+import { Avatar } from "@/components/avatar";
 
 const letterVariants: Variants = {
   hidden: { y: "105%" },
@@ -15,6 +17,7 @@ const letterVariants: Variants = {
 };
 
 export function Hero() {
+  const { t } = useLocale();
   const firstName = profile.firstName.toUpperCase().split("");
   const lastName = profile.lastName.toUpperCase().split("");
 
@@ -63,7 +66,7 @@ export function Hero() {
     <div className="relative flex flex-1 flex-col">
       {/* Title */}
       <h1
-        className="relative z-0 mt-10 select-none whitespace-nowrap text-center font-display text-[clamp(2.8rem,11vw,10.5rem)] font-bold leading-[0.9] tracking-[0.01em] md:mt-14"
+        className="relative z-0 mt-10 select-none whitespace-nowrap text-center font-display text-[10.4vw] font-bold md:text-[clamp(2.8rem,calc(11vw-4px),10.5rem)] leading-[0.9] tracking-[0.01em] md:mt-14"
         aria-label={profile.fullName}
       >
         <span className="text-outline">
@@ -113,7 +116,7 @@ export function Hero() {
         <div className="pointer-events-none absolute bottom-0 left-1/2 aspect-square w-[120%] -translate-x-1/2 translate-y-1/3 rounded-full bg-[radial-gradient(circle,rgb(217_101_59/0.35),transparent_60%)] transition-opacity duration-1000" />
         <motion.div className="relative h-full w-full" style={{ x: portraitSpringX, y: portraitSpringY }}>
           <Image
-            alt={`Portrait de ${profile.fullName}`}
+            alt={t.hero.portraitAlt}
             fill
             className="translate-x-[13%] object-contain object-bottom [filter:grayscale(1)_contrast(1.08)_brightness(1.02)] transition-[filter] duration-700 ease-out group-hover:[filter:grayscale(0)_contrast(1.04)_brightness(1.02)]"
             sizes="(max-width: 768px) 92vw, 560px"
@@ -133,7 +136,7 @@ export function Hero() {
         <a
           href="#challenge"
           className="group relative grid size-28 place-items-center md:size-32"
-          aria-label="Relever le défi du développeur"
+          aria-label={t.hero.badgeLabel}
         >
           <svg viewBox="0 0 100 100" className="absolute inset-0 animate-spin-slow">
             <defs>
@@ -148,8 +151,8 @@ export function Hero() {
               </textPath>
             </text>
           </svg>
-          <span className="grid size-12 place-items-center rounded-full bg-ink text-accent transition-transform duration-500 group-hover:rotate-[-18deg] group-hover:scale-110">
-            <SparkIcon className="size-6" />
+          <span className="transition-transform duration-500 group-hover:scale-110">
+            <Avatar className="size-14" ring />
           </span>
         </a>
       </motion.div>
@@ -162,19 +165,19 @@ export function Hero() {
         transition={{ delay: 1.0, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
       >
         <p className="mb-2 hidden font-mono text-xs uppercase tracking-[0.2em] text-muted md:block">
-          {profile.alias}
+          {t.hero.alias}
         </p>
         <h2 className="text-[1.7rem] font-bold leading-tight tracking-tight md:text-4xl">
-          {profile.role}
+          {t.hero.role}
         </h2>
         <p className="mt-3 max-w-[22rem] text-[15px] leading-relaxed text-ink/70 max-md:hidden">
-          {profile.headline}
+          {t.hero.headline}
         </p>
 
         {/* Mobile social links */}
         <div className="mt-4 flex items-center gap-2 md:hidden">
-          <a href="#contact" className="btn-dark px-5 py-3 text-sm font-medium">
-            Collaborons <ArrowUpRightIcon />
+          <a href="#contact" className="btn-dark whitespace-nowrap px-5 py-3 text-sm font-medium">
+            {t.nav.cta} <ArrowUpRightIcon />
           </a>
           {socials.slice(0, 4).map((s) => {
             const Icon = socialIcons[s.icon];
@@ -196,7 +199,7 @@ export function Hero() {
         {/* Desktop CTA */}
         <div className="mt-6 hidden md:inline-block">
           <a href="#contact" className="btn-dark px-6 py-3.5 text-[15px] font-medium">
-            Collaborons <ArrowUpRightIcon />
+            {t.hero.cta} <ArrowUpRightIcon />
           </a>
         </div>
       </motion.div>

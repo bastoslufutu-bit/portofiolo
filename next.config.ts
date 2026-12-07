@@ -6,6 +6,8 @@ const nextConfig: NextConfig = {
   output: "export",
   // Images servies telles quelles (aucune dépendance native sharp requise)
   images: { unoptimized: true },
+  // Page 404 commune aux deux langues (le layout racine est sous app/[lang])
+  experimental: { globalNotFound: true },
   turbopack: {
     rules: {
       "*.css": {

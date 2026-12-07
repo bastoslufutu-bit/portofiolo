@@ -2,9 +2,11 @@
 
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { SparkIcon } from "@/components/icons";
+import { useLocale } from "@/i18n/locale-context";
+import { Avatar } from "@/components/avatar";
 
 export function Preloader() {
+  const { t } = useLocale();
   const [isLoading, setIsLoading] = useState(true);
   const [count, setCount] = useState(0);
 
@@ -38,11 +40,11 @@ export function Preloader() {
           transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
         >
           <motion.div
-            initial={{ opacity: 0, y: 30, rotate: -12 }}
-            animate={{ opacity: 1, y: 0, rotate: 0 }}
+            initial={{ opacity: 0, y: 30, scale: 0.85 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
           >
-            <SparkIcon className="size-12 text-accent" />
+            <Avatar className="size-20" ring alt="Vincent LUFUTU" />
           </motion.div>
 
           <div className="mt-6 h-8 overflow-hidden font-display text-2xl font-semibold tracking-tight">
@@ -51,11 +53,11 @@ export function Preloader() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.3, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
             >
-              Bonjour
+              {t.preloader.hello}
             </motion.p>
           </div>
 
-          <p className="mt-2 text-sm text-white/40">Vincent LUFUTU · Entrepreneur Digital</p>
+          <p className="mt-2 text-sm text-white/40">{t.preloader.tagline}</p>
 
           <p className="absolute bottom-8 right-8 font-display text-[18vw] font-bold leading-none tracking-tighter text-white/[0.06] md:text-[12vw]">
             {count}

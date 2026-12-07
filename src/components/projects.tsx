@@ -5,10 +5,12 @@ import { motion, useInView } from "framer-motion";
 import Image from "next/image";
 import { projects, type Project } from "@/lib/data";
 import { ArrowUpRightIcon } from "@/components/icons";
+import { useLocale } from "@/i18n/locale-context";
 
 type Filter = "all" | "real" | "exploration";
 
 export function Projects() {
+  const { t } = useLocale();
   const [filter, setFilter] = useState<Filter>("all");
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
@@ -17,9 +19,9 @@ export function Projects() {
   const displayed = filtered;
 
   const filters: { label: string; value: Filter }[] = [
-    { label: "Tous", value: "all" },
-    { label: "Projets réels", value: "real" },
-    { label: "Explorations", value: "exploration" },
+    { label: t.projects.all, value: "all" },
+    { label: t.projects.real, value: "real" },
+    { label: t.projects.exploration, value: "exploration" },
   ];
 
   return (
@@ -31,10 +33,10 @@ export function Projects() {
             aria-hidden="true"
             className="ghost-title absolute inset-x-0 -top-4 text-[clamp(4rem,15vw,12rem)] md:-top-10"
           >
-            Portfolio
+            {t.projects.ghost}
           </p>
           <h2 className="section-title relative text-[clamp(2.4rem,6.5vw,5rem)]">
-            /PROJETS CHOISIS
+            {t.projects.title}
           </h2>
         </div>
 
@@ -65,7 +67,7 @@ export function Projects() {
         {/* Grid */}
         <motion.div layout className="mt-10 grid gap-6 md:grid-cols-2 md:gap-10">
           {displayed.map((project, i) => (
-            <ProjectCard key={project.title} project={project} index={i} isInView={isInView} />
+            <ProjectCard key={project.url + project.title.en} project={project} index={i} isInView={isInView} />
           ))}
         </motion.div>
       </div>
@@ -82,7 +84,11 @@ function ProjectCard({
   index: number;
   isInView: boolean;
 }) {
+  const { t, tr } = useLocale();
   const [imgError, setImgError] = useState(false);
+  const title = tr(project.title);
+  const categoryLabel =
+    project.category === "real" ? t.projects.realLabel : t.projects.explorationLabel;
 
   return (
     <motion.article
@@ -97,10 +103,10 @@ function ProjectCard({
         rel="noreferrer"
         className="block"
       >
-        <div data-cursor="Voir" className="relative aspect-[3/2] overflow-hidden rounded-xl bg-ink">
+        <div data-cursor={t.cursor.view} className="relative aspect-[3/2] overflow-hidden rounded-xl bg-ink">
           {!imgError && project.image ? (
             <Image
-              alt={project.title}
+              alt={title}
               fill
               unoptimized
               onError={() => setImgError(true)}
@@ -110,25 +116,23 @@ function ProjectCard({
             />
           ) : (
             <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-neutral-800 to-neutral-900 text-white font-display text-2xl font-bold tracking-tight">
-              {project.title.split("—")[0]}
+              {title.split("—")[0]}
             </div>
           )}
-          {project.categoryLabel && (
-            <span className="absolute left-3 top-3 rounded-full bg-white px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-ink">
-              {project.categoryLabel}
-            </span>
-          )}
+          <span className="absolute left-3 top-3 rounded-full bg-white px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-ink">
+            {categoryLabel}
+          </span>
           <span className="absolute left-1/2 top-1/2 grid size-16 -translate-x-1/2 -translate-y-1/2 scale-0 place-items-center rounded-full bg-white text-ink shadow-xl transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-100 md:hidden">
             <ArrowUpRightIcon className="size-6" />
           </span>
         </div>
         <div className="px-2 pb-3 pt-5 md:px-3">
           <h3 className="text-xl font-medium leading-snug tracking-tight md:text-[1.6rem]">
-            {project.title}
+            {title}
           </h3>
-          <p className="mt-2 line-clamp-2 text-[15px] text-muted">{project.description}</p>
+          <p className="mt-2 line-clamp-2 text-[15px] text-muted">{tr(project.description)}</p>
           <div className="mt-5 flex flex-wrap gap-2">
-            {project.tags.map((tag) => (
+            {tr(project.tags).map((tag) => (
               <span key={tag} className="pill px-4 py-1.5 text-sm font-medium text-ink/80">
                 {tag}
               </span>

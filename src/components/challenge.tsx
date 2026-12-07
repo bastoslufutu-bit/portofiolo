@@ -2,11 +2,14 @@
 
 import { useState, useRef } from "react";
 import { motion, useInView, AnimatePresence } from "framer-motion";
-import { challenges } from "@/lib/data";
-import { ArrowUpRightIcon, SparkIcon } from "@/components/icons";
+import { challengeSteps } from "@/lib/data";
+import { ArrowUpRightIcon } from "@/components/icons";
 import { ChallengeModal } from "@/components/challenge-modal";
+import { useLocale } from "@/i18n/locale-context";
+import { Avatar } from "@/components/avatar";
 
 export function Challenge() {
+  const { t, tr } = useLocale();
   const [modalOpen, setModalOpen] = useState(false);
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
@@ -56,7 +59,7 @@ export function Challenge() {
             >
               <p className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 font-mono text-xs text-white/70">
                 <span className="size-2 animate-pulse rounded-full bg-red-500" />
-                /LE DÉFI · 6 bugs en production
+                {t.challenge.badge}
               </p>
             </motion.div>
 
@@ -81,9 +84,8 @@ export function Challenge() {
               transition={{ delay: 0.2, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
             >
               <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/70">
-                Répare un menu qui ne s&apos;ouvre plus, retrouve un bouton invisible, déchiffre un
-                texte corrompu, fais taire une console en feu… puis affronte deux exercices de
-                senior. Vincent a fait <b className="text-white">1080 pts</b>. Et toi ?
+                {t.challenge.description} <b className="text-white">1080 pts</b>.{" "}
+                {t.challenge.descriptionEnd}
               </p>
             </motion.div>
 
@@ -99,15 +101,15 @@ export function Challenge() {
                 className="group relative inline-flex items-center gap-3 overflow-hidden rounded-full bg-accent px-8 py-4 text-lg font-bold text-white shadow-[0_0_0_6px_rgb(217_101_59/0.2),0_20px_50px_-15px_rgb(217_101_59/0.7)] transition hover:scale-[1.03]"
               >
                 <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/30 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
-                Relever le défi
+                {t.challenge.start}
                 <ArrowUpRightIcon className="size-5 transition-transform group-hover:rotate-45" />
               </button>
-              <p className="font-mono text-sm text-white/50">≈ 15 min · 26 joueurs</p>
+              <p className="font-mono text-sm text-white/50">{t.challenge.meta}</p>
             </motion.div>
 
             {/* Challenge cards */}
             <div className="mt-12 grid grid-cols-2 gap-2 sm:grid-cols-3">
-              {challenges.map((c, i) => (
+              {challengeSteps.map((c, i) => (
                 <motion.div
                   key={c.id}
                   initial={{ opacity: 0, y: 20 }}
@@ -120,9 +122,9 @@ export function Challenge() {
                 >
                   <div className="group rounded-xl border border-white/10 bg-white/[0.03] p-3.5 transition hover:border-accent/50 hover:bg-white/[0.06]">
                     <p className="font-mono text-[11px] text-white/35">
-                      {String(c.id).padStart(2, "0")} · {c.difficulty}
+                      {String(c.id).padStart(2, "0")} · {t.challenge.difficulty[c.difficulty]}
                     </p>
-                    <p className="mt-1 text-sm font-semibold">{c.title}</p>
+                    <p className="mt-1 text-sm font-semibold">{tr(c.title)}</p>
                   </div>
                 </motion.div>
               ))}
@@ -137,22 +139,22 @@ export function Challenge() {
           >
             <div className="rounded-3xl border border-white/10 bg-code-panel/80 p-5 backdrop-blur md:p-7">
               <div className="flex items-center justify-between">
-                <p className="text-lg font-bold">Hall of fame</p>
-                <p className="font-mono text-xs text-white/40">top 5</p>
+                <p className="text-lg font-bold">{t.challenge.hallOfFame}</p>
+                <p className="font-mono text-xs text-white/40">{t.challenge.top}</p>
               </div>
 
               <div className="mt-5 flex items-center gap-3 rounded-xl border border-dashed border-accent/40 px-3 py-3">
-                <SparkIcon className="size-5 text-accent" />
+                <Avatar className="size-9" ring />
                 <div className="flex-1">
                   <p className="font-semibold">Vincent LUFUTU</p>
-                  <p className="text-xs text-white/40">le développeur · score à battre</p>
+                  <p className="text-xs text-white/40">{t.challenge.developer}</p>
                 </div>
                 <span className="font-mono text-xl font-bold text-accent">1080</span>
               </div>
 
               <ol className="mt-3 space-y-1.5">
                 <li className="px-4 py-8 text-center font-mono text-xs text-white/30">
-                  classement indisponible
+                  {t.challenge.unavailable}
                 </li>
               </ol>
             </div>

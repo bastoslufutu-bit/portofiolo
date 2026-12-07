@@ -3,8 +3,11 @@
 import { useEffect, useState } from "react";
 import { motion, useMotionValue, useSpring, AnimatePresence } from "framer-motion";
 import { ArrowUpRightIcon } from "@/components/icons";
+import { useLocale } from "@/i18n/locale-context";
 
 export function CursorBadge() {
+  const { t } = useLocale();
+  const fallback = t.cursor.view;
   const [label, setLabel] = useState<string | null>(null);
   const x = useMotionValue(0);
   const y = useMotionValue(0);
@@ -19,7 +22,7 @@ export function CursorBadge() {
     const over = (e: MouseEvent) => {
       const target = e.target as HTMLElement | null;
       const zone = target?.closest?.("[data-cursor]") as HTMLElement | null;
-      setLabel(zone ? zone.dataset.cursor || "Voir" : null);
+      setLabel(zone ? zone.dataset.cursor || fallback : null);
     };
     window.addEventListener("mousemove", move, { passive: true });
     document.addEventListener("mouseover", over, { passive: true });
@@ -27,7 +30,7 @@ export function CursorBadge() {
       window.removeEventListener("mousemove", move);
       document.removeEventListener("mouseover", over);
     };
-  }, [x, y]);
+  }, [x, y, fallback]);
 
   return (
     <AnimatePresence>

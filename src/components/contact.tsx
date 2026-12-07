@@ -5,8 +5,10 @@ import { motion, useInView } from "framer-motion";
 import Image from "next/image";
 import { profile, socials } from "@/lib/data";
 import { ArrowUpRightIcon, socialIcons } from "@/components/icons";
+import { useLocale } from "@/i18n/locale-context";
 
 export function Contact() {
+  const { t } = useLocale();
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
@@ -20,8 +22,8 @@ export function Contact() {
         >
           <span className="pill px-3.5 py-2 text-[13px] font-medium md:text-sm">
             <span className="size-2.5 rounded-full animate-pulse-dot bg-ok" />
-            <span className="max-sm:hidden">{profile.availabilityLabel}</span>
-            <span className="sm:hidden">Disponible</span>
+            <span className="max-sm:hidden">{t.availability.long}</span>
+            <span className="sm:hidden">{t.availability.short}</span>
           </span>
         </motion.div>
 
@@ -31,7 +33,7 @@ export function Contact() {
           transition={{ delay: 0.1, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
         >
           <h2 className="mx-auto mt-8 max-w-4xl text-[clamp(2.4rem,7vw,5.5rem)] font-bold uppercase leading-[0.95] tracking-[-0.04em]">
-            {profile.contactTitle}
+            {t.contact.title}
           </h2>
         </motion.div>
 
@@ -41,7 +43,7 @@ export function Contact() {
           transition={{ delay: 0.2, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
         >
           <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-ink/70 md:text-xl">
-            {profile.contactText}
+            {t.contact.text}
           </p>
         </motion.div>
 
@@ -55,13 +57,13 @@ export function Contact() {
             href={`mailto:${profile.email}`}
             className="btn-dark px-7 py-4 text-base font-semibold"
           >
-            Me contacter <ArrowUpRightIcon />
+            {t.contact.email} <ArrowUpRightIcon />
           </a>
           <a
             href="#booking"
             className="pill px-7 py-4 text-base font-semibold transition hover:bg-ink hover:text-white"
           >
-            Réserver un appel
+            {t.contact.book}
           </a>
         </motion.div>
 
