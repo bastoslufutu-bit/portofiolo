@@ -8,7 +8,7 @@ import { ArrowUpRightIcon, socialIcons } from "@/components/icons";
 import { useLocale } from "@/i18n/locale-context";
 
 export function Contact() {
-  const { t } = useLocale();
+  const { t, tr } = useLocale();
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
@@ -64,6 +64,13 @@ export function Contact() {
             className="pill px-7 py-4 text-base font-semibold transition hover:bg-ink hover:text-white"
           >
             {t.contact.book}
+          </a>
+          <a
+            href={tr(profile.cv)}
+            download
+            className="pill px-7 py-4 text-base font-semibold transition hover:bg-ink hover:text-white"
+          >
+            {t.contact.cv} <ArrowUpRightIcon className="size-4 rotate-90" />
           </a>
         </motion.div>
 

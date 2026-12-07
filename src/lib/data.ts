@@ -13,6 +13,8 @@ export const profile = {
   email: "vincentlufutu01@gmail.com",
   heroImage: "/images/vincent-hero.png",
   avatarImage: "/images/vincent-avatar.png",
+  /** CV PDF par langue (générés dans public/cv) */
+  cv: { fr: "/cv/vincent-lufutu-cv-fr.pdf", en: "/cv/vincent-lufutu-cv-en.pdf" } satisfies L,
   stack: {
     fr: [
       "Next.js",
@@ -152,118 +154,137 @@ export const showreel: ShowreelVideo[] = [
   },
 ];
 
+/** live = en ligne · inUse = utilisé par un client · building = en développement */
+export type ProjectStatus = "live" | "inUse" | "building";
+
 export type Project = {
-  title: L;
+  title: string;
+  tagline: L;
   description: L;
-  image?: string;
-  tags: L<string[]>;
-  url: string;
-  category: "real" | "exploration";
+  highlights: L<string[]>;
+  stack: string[];
+  image: string;
+  status: ProjectStatus;
+  /** Lien public, seulement si le projet est en ligne */
+  url?: string;
+  featured?: boolean;
 };
 
 export const projects: Project[] = [
   {
-    title: { fr: "NEXTOWNER — Marketplace digitale", en: "NEXTOWNER — Digital marketplace" },
+    title: "NextOwner",
+    tagline: { fr: "Marketplace produits & services · vlkmarket.com", en: "Products & services marketplace · vlkmarket.com" },
     description: {
-      fr: "Marketplace premium connectant acheteurs, vendeurs et prestataires de services — Côte d'Ivoire, RDC, Nigeria et Chypre du Nord : boutiques, abonnements, messagerie et notifications.",
-      en: "Premium marketplace connecting buyers, sellers and service providers across Côte d'Ivoire, DRC, Nigeria and Northern Cyprus: storefronts, subscriptions, messaging and notifications.",
+      fr: "Marketplace lancée en février 2026 à Chypre du Nord : acheteurs, vendeurs et prestataires au même endroit, avec des boutiques vendeurs et un modèle par abonnement. Produit phare de la plateforme VLK.",
+      en: "Marketplace launched in February 2026 in North Cyprus: buyers, sellers and service providers in one place, with seller storefronts and a subscription model. Flagship product of the VLK platform.",
     },
-    image: "/images/projects/nextowner.svg",
-    tags: {
-      fr: ["Marketplace", "SaaS", "Paiements", "Multilingue"],
-      en: ["Marketplace", "SaaS", "Payments", "Multilingual"],
+    highlights: {
+      fr: [
+        "Produits et services dans un seul catalogue, boutique dédiée pour chaque vendeur",
+        "Abonnements vendeurs, prix en livre turque, interface multilingue",
+        "Alertes et notifications pour ne rater aucune annonce",
+      ],
+      en: [
+        "Products and services in one catalogue, a dedicated storefront for each seller",
+        "Seller subscriptions, prices in Turkish lira, multilingual interface",
+        "Alerts and notifications so buyers never miss a listing",
+      ],
     },
+    stack: ["Django", "DRF", "React", "Vite", "Tailwind"],
+    image: "/images/projects/nextowner.webp",
+    status: "live",
     url: "https://www.vlkmarket.com",
-    category: "real",
+    featured: true,
   },
   {
-    title: { fr: "CHURCH ERP — Système de gestion d'église", en: "CHURCH ERP — Church management system" },
+    title: "CFC Gestion",
+    tagline: { fr: "ERP d'église · Cyprus For Christ", en: "Church ERP · Cyprus For Christ" },
     description: {
-      fr: "Un système ERP orienté gestion pour moderniser l'administration et l'organisation des églises : information centralisée et workflows institutionnels structurés.",
-      en: "A management-focused ERP that modernises church administration and organisation: centralised information and structured institutional workflows.",
+      fr: "ERP qui gère la vie d'une église : finances en dollars et en livres, présences par QR code, messagerie en temps réel et rapports mensuels. Utilisé par Cyprus For Christ.",
+      en: "An ERP that runs church operations: finances in dollars and lira, QR code attendance, real-time chat and monthly reports. Used by Cyprus For Christ.",
     },
-    image: "/images/projects/church-erp.svg",
-    tags: { fr: ["ERP", "Gestion", "Institutions"], en: ["ERP", "Management", "Institutions"] },
-    url: "#work",
-    category: "real",
+    highlights: {
+      fr: ["Finances USD / TL et rapports mensuels", "Présences par QR code", "Chat temps réel, rôles et PWA"],
+      en: ["USD / TL finances and monthly reports", "QR code attendance", "Real-time chat, roles and PWA"],
+    },
+    stack: ["NestJS", "Prisma", "PostgreSQL", "Socket.io", "Next.js"],
+    image: "/images/projects/cfc-gestion.webp",
+    status: "inUse",
   },
   {
-    title: { fr: "Applications Web Full-Stack", en: "Full-Stack Web Applications" },
+    title: "Hollymoney's POS",
+    tagline: { fr: "Caisse de restaurant · Girne", en: "Restaurant point of sale · Girne" },
     description: {
-      fr: "Une collection de projets web : conception, architecture et développement de produits digitaux — authentification, logique métier et tableaux de bord admin.",
-      en: "A collection of web projects: design, architecture and development of digital products — authentication, business logic and admin dashboards.",
+      fr: "Logiciel de caisse utilisé chaque jour dans un restaurant de Girne : prise de commande, impression des tickets sur imprimante thermique, mode kiosque et scan QR / code-barres.",
+      en: "Point of sale used daily in a restaurant in Girne: order taking, receipts on a thermal printer, kiosk mode and QR / barcode scanning.",
     },
-    image: "/images/projects/fullstack.svg",
-    tags: {
-      fr: ["Frontend", "Backend", "Base de données", "Dashboards"],
-      en: ["Frontend", "Backend", "Database", "Dashboards"],
+    highlights: {
+      fr: ["Impression thermique des tickets", "Mode kiosque", "Scan QR et code-barres"],
+      en: ["Thermal receipt printing", "Kiosk mode", "QR and barcode scanning"],
     },
-    url: "#work",
-    category: "real",
+    stack: ["Django", "React", "Vite"],
+    image: "/images/projects/hollymoney.webp",
+    status: "inUse",
   },
   {
-    title: { fr: "Plateformes de rencontre en ligne", en: "Online dating platforms" },
+    title: "Majestia",
+    tagline: { fr: "Invitations de mariage digitales", en: "Digital wedding invitations" },
     description: {
-      fr: "Conception d'expériences de dating interactives : profils, engagement utilisateur, support multilingue et interface moderne.",
-      en: "Designing interactive dating experiences: profiles, user engagement, multilingual support and a modern interface.",
+      fr: "Invitations de mariage digitales pensées pour la RDC : page des mariés, confirmation de présence (RSVP), pass QR pour l'entrée et infos des lieux.",
+      en: "Digital wedding invitations built for the DRC market: couple page, RSVP, QR entry pass and venue details.",
     },
-    image: "/images/projects/dating.svg",
-    tags: { fr: ["Interactif", "UX", "Multilingue"], en: ["Interactive", "UX", "Multilingual"] },
-    url: "#work",
-    category: "exploration",
+    highlights: {
+      fr: ["RSVP en ligne", "Pass QR pour les invités", "Lieux et programme du jour J"],
+      en: ["Online RSVP", "QR pass for guests", "Venues and wedding-day schedule"],
+    },
+    stack: ["Next.js", "Supabase", "Cloudinary"],
+    image: "/images/projects/majestia.webp",
+    status: "building",
   },
   {
-    title: { fr: "Motion Design & Vidéo IA", en: "Motion Design & AI Video" },
+    title: "243Cash",
+    tagline: { fr: "Transfert d'argent RDC → Chypre du Nord", en: "Money transfer DRC → North Cyprus" },
     description: {
-      fr: "À l'intersection de l'innovation, de l'animation et de la création : storytelling visuel percutant, vidéos promotionnelles et direction artistique soignée.",
-      en: "Where innovation, animation and creativity meet: impactful visual storytelling, promotional videos and polished art direction.",
+      fr: "App mobile qui permet aux familles congolaises d'envoyer de l'argent aux étudiants à Chypre du Nord : paiement par mobile money, retrait chez un agent avec un code.",
+      en: "Mobile app that lets Congolese families send money to students in North Cyprus: mobile money payment, cash pickup from an agent with a code.",
     },
-    image: "/images/projects/motion-ia.svg",
-    tags: {
-      fr: ["IA générative", "Motion", "Storytelling"],
-      en: ["Generative AI", "Motion", "Storytelling"],
+    highlights: {
+      fr: ["M-Pesa, Airtel Money, Orange Money", "Code de retrait sécurisé", "Réseau d'agents"],
+      en: ["M-Pesa, Airtel Money, Orange Money", "Secure withdrawal code", "Agent network"],
     },
-    url: "#showreel",
-    category: "exploration",
+    stack: ["React Native", "Expo", "Django"],
+    image: "/images/projects/243cash.webp",
+    status: "building",
   },
   {
-    title: { fr: "Branding & Identité Visuelle", en: "Branding & Visual Identity" },
+    title: "SoulLink",
+    tagline: { fr: "Matchmaking & espace couple · Android", en: "Matchmaking & couple space · Android" },
     description: {
-      fr: "Création d'identités visuelles et de supports de communication : logos, affiches publicitaires et visuels marketing digitaux.",
-      en: "Visual identities and communication assets: logos, advertising posters and digital marketing visuals.",
+      fr: "App de rencontre sérieuse : score de compatibilité, puis un espace couple une fois le match fait, avec appels audio et notifications push.",
+      en: "A dating app for serious relationships: compatibility scoring, then a shared couple space once matched, with audio calls and push notifications.",
     },
-    image: "/images/projects/branding.svg",
-    tags: { fr: ["Logo", "Identité", "Communication"], en: ["Logo", "Identity", "Communication"] },
-    url: "#work",
-    category: "exploration",
+    highlights: {
+      fr: ["Score de compatibilité", "Appels audio WebRTC", "App Android multilingue"],
+      en: ["Compatibility scoring", "WebRTC audio calls", "Multilingual Android app"],
+    },
+    stack: ["Django REST", "React 19", "Capacitor", "WebRTC", "Firebase"],
+    image: "/images/projects/soullink.webp",
+    status: "building",
   },
   {
-    title: { fr: "Infrastructure Web & Systèmes d'emails", en: "Web Infrastructure & Email Systems" },
+    title: "Écho de la Parole",
+    tagline: { fr: "Prédications audio · PWA", en: "Sermon audio · PWA" },
     description: {
-      fr: "Configuration et gestion d'environnements digitaux professionnels : domaines, hébergement, DNS, SMTP et délivrabilité avec Brevo.",
-      en: "Setting up and running professional digital environments: domains, hosting, DNS, SMTP and deliverability with Brevo.",
+      fr: "PWA d'écoute de prédications pensée pour les connexions lentes : environ 115 Ko au chargement, audio traité côté serveur avec FFmpeg.",
+      en: "A sermon listening PWA built for slow connections: about 115 KB on load, audio processed server-side with FFmpeg.",
     },
-    image: "/images/projects/infra.svg",
-    tags: {
-      fr: ["DNS", "SMTP", "Brevo", "Hébergement"],
-      en: ["DNS", "SMTP", "Brevo", "Hosting"],
+    highlights: {
+      fr: ["≈ 115 Ko au chargement", "Traitement audio FFmpeg", "Installable (PWA)"],
+      en: ["≈ 115 KB on load", "FFmpeg audio processing", "Installable (PWA)"],
     },
-    url: "#work",
-    category: "exploration",
-  },
-  {
-    title: { fr: "Fintech & Paiements Digitaux", en: "Fintech & Digital Payments" },
-    description: {
-      fr: "Recherche et conception autour des services financiers digitaux internationaux : passerelles de paiement, Mobile Money et solutions bancaires digitales.",
-      en: "Research and design around international digital financial services: payment gateways, Mobile Money and digital banking solutions.",
-    },
-    image: "/images/projects/fintech.svg",
-    tags: {
-      fr: ["Paiements", "Mobile Money", "Fintech"],
-      en: ["Payments", "Mobile Money", "Fintech"],
-    },
-    url: "#work",
-    category: "exploration",
+    stack: ["Fastify", "Prisma", "PostgreSQL", "FFmpeg"],
+    image: "/images/projects/echo.webp",
+    status: "building",
   },
 ];
 
@@ -530,7 +551,7 @@ export type NavItem = {
 };
 
 export const navItems: NavItem[] = [
-  { href: "#work", key: "work", count: "8" },
+  { href: "#work", key: "work", count: "7" },
   { href: "#showreel", key: "showreel" },
   { href: "#services", key: "services", count: "8" },
   { href: "#experience", key: "expertise", count: "10" },

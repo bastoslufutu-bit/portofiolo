@@ -41,11 +41,14 @@ const fr = {
   projects: {
     ghost: "Portfolio",
     title: "/PROJETS CHOISIS",
+    intro:
+      "Des produits que j'ai conçus et développés seul, du design à la mise en production. Certains tournent déjà chez des clients, d'autres arrivent bientôt.",
     all: "Tous",
-    real: "Projets réels",
-    exploration: "Explorations",
-    realLabel: "Projet réel",
-    explorationLabel: "Exploration",
+    shipped: "En production",
+    building: "En cours",
+    status: { live: "En ligne", inUse: "Utilisé par un client", building: "En développement" },
+    solo: "Projet solo",
+    visit: "Voir le site",
   },
   showreel: {
     title: "/SHOWREEL",
@@ -104,6 +107,7 @@ const fr = {
     text: "Je suis ouvert aux collaborations, projets innovants et partenariats stratégiques dans l'écosystème de l'innovation digitale. Une idée qui vaut le coup ? Construisons-la ensemble.",
     email: "Me contacter",
     book: "Réserver un appel",
+    cv: "Télécharger mon CV",
   },
   footer: {
     tagline: "Entrepreneur Digital",
@@ -152,11 +156,14 @@ const en: UiStrings = {
   projects: {
     ghost: "Portfolio",
     title: "/SELECTED WORK",
+    intro:
+      "Products I designed and built on my own, from the first sketch to production. Some already run for clients, others are on their way.",
     all: "All",
-    real: "Real projects",
-    exploration: "Explorations",
-    realLabel: "Real project",
-    explorationLabel: "Exploration",
+    shipped: "In production",
+    building: "In progress",
+    status: { live: "Live", inUse: "Used by a client", building: "In development" },
+    solo: "Solo build",
+    visit: "Visit the site",
   },
   showreel: {
     title: "/SHOWREEL",
@@ -214,6 +221,7 @@ const en: UiStrings = {
     text: "I'm open to collaborations, innovative projects and strategic partnerships across the digital innovation space. Got an idea worth building? Let's build it together.",
     email: "Get in touch",
     book: "Book a call",
+    cv: "Download my CV",
   },
   footer: {
     tagline: "Digital Entrepreneur",

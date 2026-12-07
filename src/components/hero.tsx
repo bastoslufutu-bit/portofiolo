@@ -17,7 +17,7 @@ const letterVariants: Variants = {
 };
 
 export function Hero() {
-  const { t } = useLocale();
+  const { t, tr } = useLocale();
   const firstName = profile.firstName.toUpperCase().split("");
   const lastName = profile.lastName.toUpperCase().split("");
 
@@ -197,9 +197,16 @@ export function Hero() {
         </div>
 
         {/* Desktop CTA */}
-        <div className="mt-6 hidden md:inline-block">
+        <div className="mt-6 hidden items-center gap-3 md:flex">
           <a href="#contact" className="btn-dark px-6 py-3.5 text-[15px] font-medium">
             {t.hero.cta} <ArrowUpRightIcon />
+          </a>
+          <a
+            href={tr(profile.cv)}
+            download
+            className="pill px-6 py-3.5 text-[15px] font-medium transition hover:bg-ink hover:text-white"
+          >
+            {t.contact.cv}
           </a>
         </div>
       </motion.div>
