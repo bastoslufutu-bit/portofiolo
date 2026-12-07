@@ -113,7 +113,7 @@ function ProjectCard({
   const visual = (
     <div
       data-cursor={project.url ? t.cursor.view : undefined}
-      className={`relative overflow-hidden rounded-xl bg-ink ${featured ? "aspect-[3/2] md:aspect-auto md:h-full md:min-h-[420px]" : "aspect-[3/2]"}`}
+      className={`relative overflow-hidden rounded-xl bg-ink ${featured ? "aspect-[3/2] lg:aspect-auto lg:h-full lg:min-h-[420px]" : "aspect-[3/2]"}`}
     >
       <Image
         alt={`${project.title} · ${tr(project.tagline)}`}
@@ -132,7 +132,7 @@ function ProjectCard({
   return (
     <motion.article
       className={`group rounded-2xl bg-mist/60 p-2.5 shadow-[0_20px_50px_-30px_rgb(0_0_0/0.3)] md:p-3 ${
-        featured ? "md:col-span-2 md:grid md:grid-cols-[1.45fr_1fr] md:gap-4" : "flex flex-col"
+        featured ? "md:col-span-2 lg:grid lg:grid-cols-[1.45fr_1fr] lg:gap-4" : "flex flex-col"
       }`}
       initial={{ opacity: 0, y: 50 }}
       animate={isInView ? { opacity: 1, y: 0 } : {}}
@@ -146,7 +146,7 @@ function ProjectCard({
         visual
       )}
 
-      <div className={`flex flex-1 flex-col px-2 pb-3 pt-5 md:px-3 ${featured ? "md:py-6" : ""}`}>
+      <div className={`flex flex-1 flex-col px-2 pb-3 pt-5 md:px-3 ${featured ? "lg:py-6" : ""}`}>
         <p className="text-xs font-bold uppercase tracking-[0.14em] text-accent">
           {t.projects.solo} · {tr(project.tagline)}
         </p>

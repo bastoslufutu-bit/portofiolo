@@ -34,7 +34,7 @@ function LanguageSwitch({ dark = false }: { dark?: boolean }) {
               e.preventDefault();
               if (!active) router.push(`/${l}${window.location.hash}`);
             }}
-            className={`rounded-full px-2.5 py-1.5 uppercase transition-colors ${
+            className={`grid h-10 min-w-10 place-items-center rounded-full px-2.5 uppercase transition-colors xl:h-8 xl:min-w-8 ${
               active
                 ? dark
                   ? "bg-white text-ink"
@@ -49,6 +49,28 @@ function LanguageSwitch({ dark = false }: { dark?: boolean }) {
         );
       })}
     </div>
+  );
+}
+
+function MenuButton({ open, onClick, light = false }: { open: boolean; onClick: () => void; light?: boolean }) {
+  const { t } = useLocale();
+  const bar = light ? "bg-ink" : "bg-white";
+  return (
+    <button
+      className={`grid size-11 shrink-0 place-items-center rounded-full xl:hidden ${light ? "bg-white/90 text-ink" : "btn-dark"}`}
+      aria-label={open ? t.nav.closeMenu : t.nav.openMenu}
+      aria-expanded={open}
+      onClick={onClick}
+    >
+      <span className="relative block h-3 w-4">
+        <span
+          className={`absolute left-0 top-0 h-0.5 w-4 ${bar} transition-transform ${open ? "translate-y-[5px] rotate-45" : ""}`}
+        />
+        <span
+          className={`absolute bottom-0 left-0 h-0.5 w-4 ${bar} transition-transform ${open ? "-translate-y-[5px] -rotate-45" : ""}`}
+        />
+      </span>
+    </button>
   );
 }
 
@@ -76,7 +98,7 @@ export function Navbar() {
         </span>
 
         {/* Desktop nav */}
-        <ul className="hidden items-center gap-6 whitespace-nowrap lg:flex xl:gap-10">
+        <ul className="hidden items-center gap-8 whitespace-nowrap xl:flex 2xl:gap-10">
           {navItems.map((item) => (
             <li key={item.href}>
               <a href={item.href} className="group relative whitespace-nowrap text-[15px] font-medium text-ink">
@@ -95,31 +117,13 @@ export function Navbar() {
           <LanguageSwitch />
           <a
             href="#booking"
-            className="btn-dark hidden shrink-0 whitespace-nowrap px-5 py-3 text-[15px] font-medium transition-transform hover:-translate-y-0.5 lg:inline-flex"
+            className="btn-dark hidden shrink-0 whitespace-nowrap px-5 py-3 text-[15px] font-medium transition-transform hover:-translate-y-0.5 xl:inline-flex"
           >
             {t.nav.cta} <ArrowUpRightIcon />
           </a>
 
         {/* Hamburger */}
-        <button
-          className="btn-dark size-11 justify-center lg:hidden"
-          aria-label={t.nav.openMenu}
-          aria-expanded={menuOpen}
-          onClick={() => setMenuOpen(!menuOpen)}
-        >
-          <span className="relative block h-3 w-4">
-            <span
-              className={`absolute left-0 top-0 h-0.5 w-4 bg-white transition-transform ${
-                menuOpen ? "translate-y-[5px] rotate-45" : ""
-              }`}
-            />
-            <span
-              className={`absolute bottom-0 left-0 h-0.5 w-4 bg-white transition-transform ${
-                menuOpen ? "-translate-y-[5px] -rotate-45" : ""
-              }`}
-            />
-          </span>
-        </button>
+        <MenuButton open={menuOpen} onClick={() => setMenuOpen(!menuOpen)} />
         </div>
       </nav>
 
@@ -130,8 +134,12 @@ export function Navbar() {
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
-            className="fixed inset-0 z-[90] flex flex-col items-center justify-center gap-8 bg-paper lg:hidden"
+            className="fixed inset-0 z-[90] flex flex-col items-center justify-center gap-7 overflow-y-auto bg-paper py-20 xl:hidden"
           >
+            <div className="absolute inset-x-0 top-0 flex items-center justify-between px-5 pt-5 sm:px-12 sm:pt-9">
+              <LanguageSwitch />
+              <MenuButton open onClick={() => setMenuOpen(false)} />
+            </div>
             {navItems.map((item) => (
               <a
                 key={item.href}
@@ -150,6 +158,33 @@ export function Navbar() {
               {t.nav.cta} <ArrowUpRightIcon />
             </a>
           </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Barre flottante (téléphone & tablette) */}
+      <AnimatePresence>
+        {showFloating && !menuOpen && (
+          <motion.nav
+            initial={{ y: -70, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            exit={{ y: -70, opacity: 0 }}
+            transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+            className="fixed inset-x-3 top-3 z-[80] flex items-center justify-between gap-2 rounded-full border border-white/10 bg-ink/95 py-1.5 pl-1.5 pr-1.5 shadow-[0_20px_50px_-20px_rgb(0_0_0/0.6)] backdrop-blur sm:inset-x-auto sm:left-1/2 sm:w-[30rem] sm:-translate-x-1/2 lg:hidden"
+          >
+            <a href="#top" aria-label={t.nav.backToTop} className="flex items-center gap-2.5 pr-2">
+              <Avatar className="size-9" ring />
+              <span className="text-sm font-semibold text-white">Vincent LUFUTU</span>
+            </a>
+            <div className="flex items-center gap-1.5">
+              <a
+                href="#booking"
+                className="inline-flex h-10 items-center gap-1.5 rounded-full bg-white px-4 text-sm font-semibold text-ink"
+              >
+                {t.nav.ctaShort} <ArrowUpRightIcon className="size-3.5" />
+              </a>
+              <MenuButton open={false} onClick={() => setMenuOpen(true)} light />
+            </div>
+          </motion.nav>
         )}
       </AnimatePresence>
 

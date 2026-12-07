@@ -28,7 +28,7 @@ function LocalTime() {
   }, [locale]);
 
   return (
-    <p className="flex items-center gap-2">
+    <p className="flex items-center justify-center gap-2">
       <span className="size-2 animate-pulse-dot rounded-full bg-ok" />
       <span>
         {t.footer.basedIn}
@@ -46,10 +46,10 @@ function LocalTime() {
 export function Footer() {
   const { t } = useLocale();
   return (
-    <footer className="mx-auto mt-6 flex max-w-[1380px] flex-wrap items-center justify-between gap-4 px-2 pb-4 text-sm font-medium text-ink/70">
+    <footer className="mx-auto mt-6 flex max-w-[1380px] flex-col items-center gap-3 px-2 pb-6 text-center text-sm font-medium text-ink/70 md:flex-row md:flex-wrap md:justify-between md:pb-4 md:text-left">
       <p>© 2026 Vincent LUFUTU · {t.footer.tagline}</p>
       <LocalTime />
-      <a href="#top" className="inline-flex items-center gap-1.5 hover:text-ink">
+      <a href="#top" className="inline-flex min-h-10 items-center gap-1.5 hover:text-ink">
         {t.footer.backToTop} <ArrowUpRightIcon className="size-3.5 -rotate-45" />
       </a>
     </footer>

@@ -105,8 +105,8 @@ export function Hero() {
       {/* Portrait */}
       <motion.div
         ref={portraitRef}
-        className="group absolute bottom-0 z-10 h-[72%] w-[min(96vw,560px)] -translate-x-1/2 cursor-crosshair select-none sm:h-[70%] lg:h-[76%]"
-        style={{ left: gapCenter }}
+        className="group relative z-10 mx-auto mt-4 aspect-[1100/925] w-[min(128vw,620px)] shrink-0 select-none wide:absolute wide:bottom-0 wide:left-[var(--gap)] wide:mx-0 wide:mt-0 wide:aspect-auto wide:h-[76%] wide:w-[min(96vw,560px)] wide:-translate-x-1/2 wide:cursor-crosshair"
+        style={{ "--gap": gapCenter } as React.CSSProperties}
         initial={{ y: "100%" }}
         animate={{ y: 0 }}
         transition={{ delay: 0.8, duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
@@ -128,7 +128,7 @@ export function Hero() {
 
       {/* Rotating badge */}
       <motion.div
-        className="absolute right-[6%] top-[38%] z-20 hidden md:block lg:right-[24%] lg:top-[34%]"
+        className="absolute right-[24%] top-[34%] z-20 hidden wide:block"
         initial={{ scale: 0, rotate: -90 }}
         animate={{ scale: 1, rotate: 0 }}
         transition={{ delay: 1.2, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
@@ -159,26 +159,35 @@ export function Hero() {
 
       {/* Info block */}
       <motion.div
-        className="relative z-20 mt-auto bg-[linear-gradient(to_top,white_55%,transparent)] px-5 pb-6 pt-24 md:absolute md:bottom-16 md:left-12 md:max-w-md md:bg-none md:px-0 md:pb-0 md:pt-0 lg:left-24"
+        className="relative z-20 -mt-[min(44vw,230px)] bg-[linear-gradient(to_top,var(--color-paper)_62%,transparent)] px-5 pb-7 pt-20 sm:px-12 wide:absolute wide:bottom-16 wide:left-12 wide:mt-0 wide:max-w-[19rem] wide-xl:left-24 wide-xl:max-w-md wide:bg-none wide:px-0 wide:pb-0 wide:pt-0"
         initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 1.0, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
       >
-        <p className="mb-2 hidden font-mono text-xs uppercase tracking-[0.2em] text-muted md:block">
+        <p className="mb-2 hidden font-mono text-xs uppercase tracking-[0.2em] text-muted sm:block">
           {t.hero.alias}
         </p>
-        <h2 className="text-[1.7rem] font-bold leading-tight tracking-tight md:text-4xl">
+        <h2 className="text-[1.7rem] font-bold leading-tight tracking-tight sm:text-4xl wide:text-3xl wide-xl:text-4xl">
           {t.hero.role}
         </h2>
-        <p className="mt-3 max-w-[22rem] text-[15px] leading-relaxed text-ink/70 max-md:hidden">
+        <p className="mt-3 max-w-[30rem] text-[15px] leading-relaxed text-ink/70 wide:max-w-[22rem]">
           {t.hero.headline}
         </p>
 
         {/* Mobile social links */}
-        <div className="mt-4 flex items-center gap-2 md:hidden">
+        <div className="mt-5 flex flex-wrap items-center gap-2 wide:hidden">
           <a href="#contact" className="btn-dark whitespace-nowrap px-5 py-3 text-sm font-medium">
             {t.nav.cta} <ArrowUpRightIcon />
           </a>
+          <a
+            href={tr(profile.cv)}
+            download
+            className="pill whitespace-nowrap px-5 py-3 text-sm font-medium"
+          >
+            {t.contact.cv}
+          </a>
+        </div>
+        <div className="mt-3 flex items-center gap-2 wide:hidden">
           {socials.slice(0, 4).map((s) => {
             const Icon = socialIcons[s.icon];
             return (
@@ -197,7 +206,7 @@ export function Hero() {
         </div>
 
         {/* Desktop CTA */}
-        <div className="mt-6 hidden items-center gap-3 md:flex">
+        <div className="mt-6 hidden flex-wrap items-center gap-3 wide:flex">
           <a href="#contact" className="btn-dark px-6 py-3.5 text-[15px] font-medium">
             {t.hero.cta} <ArrowUpRightIcon />
           </a>
@@ -212,7 +221,7 @@ export function Hero() {
       </motion.div>
 
       {/* Desktop social links */}
-      <div className="absolute bottom-16 right-12 z-20 hidden flex-col items-end gap-3 md:flex lg:right-24 lg:gap-5">
+      <div className="absolute bottom-16 right-12 z-20 hidden flex-col items-end gap-3 wide:flex wide-xl:right-24 wide-xl:gap-5">
         {socials.slice(0, 4).map((s, i) => {
           const Icon = socialIcons[s.icon];
           return (

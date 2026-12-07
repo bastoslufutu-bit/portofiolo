@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
-import Image from "next/image";
+import { Avatar } from "@/components/avatar";
 import { profile, socials } from "@/lib/data";
 import { ArrowUpRightIcon, socialIcons } from "@/components/icons";
 import { useLocale } from "@/i18n/locale-context";
@@ -48,27 +48,27 @@ export function Contact() {
         </motion.div>
 
         <motion.div
-          className="mt-10 flex flex-wrap items-center justify-center gap-3"
+          className="mx-auto mt-10 flex max-w-sm flex-col items-stretch justify-center gap-3 sm:max-w-none sm:flex-row sm:flex-wrap sm:items-center"
           initial={{ opacity: 0, y: 40 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ delay: 0.3, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
         >
           <a
             href={`mailto:${profile.email}`}
-            className="btn-dark px-7 py-4 text-base font-semibold"
+            className="btn-dark justify-center px-7 py-4 text-base font-semibold"
           >
             {t.contact.email} <ArrowUpRightIcon />
           </a>
           <a
             href="#booking"
-            className="pill px-7 py-4 text-base font-semibold transition hover:bg-ink hover:text-white"
+            className="pill justify-center px-7 py-4 text-base font-semibold transition hover:bg-ink hover:text-white"
           >
             {t.contact.book}
           </a>
           <a
             href={tr(profile.cv)}
             download
-            className="pill px-7 py-4 text-base font-semibold transition hover:bg-ink hover:text-white"
+            className="pill justify-center px-7 py-4 text-base font-semibold transition hover:bg-ink hover:text-white"
           >
             {t.contact.cv} <ArrowUpRightIcon className="size-4 rotate-90" />
           </a>
@@ -77,16 +77,7 @@ export function Contact() {
         {/* Social row */}
         <div className="mt-16 flex flex-wrap items-center justify-center gap-3 md:mt-24 md:gap-8">
           <span className="inline-flex items-center gap-3 rounded-full bg-ink py-1.5 pl-1.5 pr-5 text-[15px] font-semibold text-white shadow-xl">
-            <span className="relative size-9 overflow-hidden rounded-full bg-white/20">
-              <Image
-                alt=""
-                fill
-                unoptimized
-                className="object-cover"
-                sizes="36px"
-                src={profile.avatarImage}
-              />
-            </span>
+            <Avatar className="size-9" />
             {profile.fullName}
           </span>
 

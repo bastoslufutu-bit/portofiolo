@@ -1,5 +1,11 @@
 @import "tailwindcss";
 
+/* Mise en page "large" du hero : écran paysage ≥ 1024 px, ou ≥ 1280 px.
+   En dessous (téléphones, tablettes en portrait), le hero s'empile. */
+@custom-variant wide (@media (min-width: 1024px) and (orientation: landscape), (min-width: 1280px));
+/* Déclarée après "wide" pour pouvoir la surcharger à partir de 1280 px */
+@custom-variant wide-xl (@media (min-width: 1280px));
+
 @theme {
   --color-ink: #1a1a1a;
   --color-paper: #fafafa;

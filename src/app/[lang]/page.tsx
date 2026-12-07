@@ -37,7 +37,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       <main>
         {/* Hero Section */}
         <section id="top" className="relative px-3 pt-3 md:px-6 md:pt-6">
-          <div className="frame relative mx-auto flex min-h-[calc(100svh-24px)] max-w-[1440px] flex-col overflow-hidden bg-paper md:min-h-[calc(100svh-48px)]">
+          <div className="frame relative mx-auto flex max-w-[1440px] flex-col overflow-hidden bg-paper wide:min-h-[calc(100svh-48px)]">
             <Navbar />
             <Hero />
           </div>

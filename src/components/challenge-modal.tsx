@@ -173,13 +173,13 @@ export function ChallengeModal({ onClose }: { onClose: () => void }) {
                 className="flex-1 resize-none bg-transparent p-5 font-mono text-sm leading-relaxed text-accent focus:outline-none"
               />
 
-              <div className="flex items-center justify-between border-t border-white/10 p-4">
-                <span className="font-mono text-xs text-white/40">
+              <div className="flex items-center justify-end gap-3 border-t border-white/10 p-4 sm:justify-between">
+                <span className="hidden font-mono text-xs text-white/40 [@media(hover:hover)]:sm:inline">
                   {t.challenge.shortcut}
                 </span>
                 <button
                   onClick={handleTest}
-                  className="rounded-full bg-accent px-6 py-2.5 text-sm font-bold text-white shadow-lg transition hover:brightness-110 active:scale-95"
+                  className="w-full whitespace-nowrap rounded-full bg-accent px-6 py-3 sm:w-auto sm:py-2.5 text-sm font-bold text-white shadow-lg transition hover:brightness-110 active:scale-95"
                 >
                   {t.challenge.test}
                 </button>

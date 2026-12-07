@@ -176,7 +176,7 @@ export function Booking() {
         <motion.div
           role="tablist"
           aria-label={t.booking.typeLabel}
-          className="mt-10 grid gap-3 md:grid-cols-3"
+          className="mt-8 grid gap-2.5 md:mt-10 lg:grid-cols-3 lg:gap-3"
           initial={{ opacity: 0, y: 24 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ delay: 0.2, duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
@@ -190,7 +190,7 @@ export function Booking() {
                 aria-selected={selected}
                 aria-controls={`cal-panel`}
                 onClick={() => setActiveId(bt.id)}
-                className={`rounded-2xl border p-4 text-left transition md:p-5 ${
+                className={`rounded-2xl border px-4 py-3.5 text-left transition lg:p-5 ${
                   selected
                     ? "border-ink bg-ink text-white shadow-xl"
                     : "border-line bg-white text-ink hover:border-ink/40"
@@ -198,22 +198,22 @@ export function Booking() {
               >
                 <div className="flex items-center justify-between gap-2">
                   <span
-                    className={`font-mono text-[11px] uppercase tracking-wider ${
+                    className={`whitespace-nowrap font-mono text-[11px] uppercase tracking-wider ${
                       selected ? "text-accent" : "text-muted"
                     }`}
                   >
                     {tr(bt.audience)}
                   </span>
                   <span
-                    className={`rounded-full px-2.5 py-0.5 font-mono text-[11px] font-bold ${
+                    className={`shrink-0 whitespace-nowrap rounded-full px-2.5 py-0.5 font-mono text-[11px] font-bold ${
                       selected ? "bg-white/15 text-white" : "bg-mist text-ink/70"
                     }`}
                   >
                     {bt.duration}
                   </span>
                 </div>
-                <p className="mt-2 text-lg font-bold tracking-tight">{tr(bt.label)}</p>
-                <p className={`mt-1 text-sm leading-snug ${selected ? "text-white/70" : "text-muted"}`}>
+                <p className="mt-1.5 text-lg font-bold tracking-tight lg:mt-2">{tr(bt.label)}</p>
+                <p className={`mt-1 text-sm leading-snug ${selected ? "text-white/70" : "text-muted max-lg:hidden"}`}>
                   {tr(bt.description)}
                 </p>
               </button>
